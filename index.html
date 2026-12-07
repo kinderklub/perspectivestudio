@@ -1,0 +1,3423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Perspective Studio — See Things Differently</title>
+
+  <!-- App Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/jpeg" href="https://imglink.cc/cdn/6Hu5zJ0JlT.jpeg" />
+  <link rel="apple-touch-icon" href="https://imglink.cc/cdn/6Hu5zJ0JlT.jpeg" />
+
+  <!-- Google Fonts: Fredoka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Safe Tailwind Config before CDN script -->
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Fredoka', 'sans-serif'],
+          },
+          colors: {
+            berry: '#ED74A7',
+            bubblegum: '#FF69B4',
+            blush: '#F5B5C9',
+            cream: '#F8ECD0',
+            emerald: '#25AD81',
+            matcha: '#B7D7A3',
+            mist: '#BFDBD8',
+            sky: '#87CEEB',
+            lavender: '#B19CD9',
+            gold: '#FFD700',
+            ink: '#24332C',
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --berry: #ED74A7;
+      --bubblegum: #FF69B4;
+      --blush: #F5B5C9;
+      --cream: #F8ECD0;
+      --emerald: #25AD81;
+      --matcha: #B7D7A3;
+      --mist: #BFDBD8;
+      --sky: #87CEEB;
+      --lavender: #B19CD9;
+      --gold: #FFD700;
+      --ink: #24332C;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+    }
+
+    /* Seamless App-Store Cards with Soft Luminous Under-Glow */
+    .candy-card {
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        0 18px 40px -10px rgba(255, 105, 180, 0.18),
+        0 12px 28px -8px rgba(177, 156, 217, 0.20),
+        0 4px 12px -2px rgba(36, 51, 44, 0.05);
+      max-width: 100%;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    }
+
+    .candy-card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        0 24px 48px -10px rgba(255, 105, 180, 0.28),
+        0 14px 32px -8px rgba(135, 206, 235, 0.28),
+        0 6px 16px -4px rgba(36, 51, 44, 0.07);
+    }
+
+    /* iOS Frosted White Glass Floating Dock with Luminous Drop Shadow */
+    .ios-glass-dock {
+      background-color: rgba(255, 255, 255, 0.84);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 1),
+        0 20px 44px -8px rgba(255, 105, 180, 0.28),
+        0 12px 30px -6px rgba(177, 156, 217, 0.34),
+        0 6px 18px -4px rgba(135, 206, 235, 0.25),
+        0 4px 12px -2px rgba(36, 51, 44, 0.08);
+    }
+
+    /* Dedicated Vibrant Luminous Glow Utilities */
+    .glow-pink {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 12px 28px -4px rgba(255, 105, 180, 0.55),
+        0 0 22px rgba(255, 105, 180, 0.28) !important;
+    }
+
+    .glow-sky {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.7),
+        0 12px 28px -4px rgba(135, 206, 235, 0.62),
+        0 0 22px rgba(135, 206, 235, 0.32) !important;
+    }
+
+    .glow-lavender {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        0 12px 28px -4px rgba(177, 156, 217, 0.6),
+        0 0 22px rgba(177, 156, 217, 0.3) !important;
+    }
+
+    .glow-gold {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.75),
+        0 12px 28px -4px rgba(255, 215, 0, 0.56),
+        0 0 22px rgba(255, 215, 0, 0.28) !important;
+    }
+
+    .glow-emerald {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 12px 28px -4px rgba(37, 173, 129, 0.52),
+        0 0 22px rgba(37, 173, 129, 0.26) !important;
+    }
+
+    /* Seamless Tactile Buttons with Ambient Glowing Under-Shadow */
+    .candy-btn {
+      border-radius: 9999px;
+      border: none;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.5),
+        0 10px 24px -5px rgba(255, 105, 180, 0.32),
+        0 4px 12px -2px rgba(36, 51, 44, 0.12);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .candy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        0 16px 32px -4px rgba(255, 105, 180, 0.45),
+        0 0 20px rgba(177, 156, 217, 0.32);
+      filter: brightness(1.04);
+    }
+
+    .candy-btn:active {
+      transform: scale(0.97) translateY(1px);
+      box-shadow: 0 6px 14px -3px rgba(255, 105, 180, 0.3);
+    }
+
+    .candy-pill {
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        0 6px 16px -4px rgba(177, 156, 217, 0.22),
+        0 2px 6px -1px rgba(36, 51, 44, 0.05);
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .candy-pill:hover {
+      transform: translateY(-1.5px);
+      box-shadow:
+        0 10px 22px -4px rgba(255, 105, 180, 0.28),
+        0 0 14px rgba(135, 206, 235, 0.28);
+    }
+
+    .candy-pill:active {
+      transform: scale(0.96);
+      box-shadow: 0 3px 8px -2px rgba(36, 51, 44, 0.1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--cream);
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--bubblegum);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--berry);
+    }
+
+    /* Studio Floating & Luminous Glow Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    @keyframes spinBloom {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .animate-spin-bloom {
+      animation: spinBloom 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    /* Seamless Luminous Inputs & Textareas */
+    .candy-input {
+      background-color: #FFFDF8;
+      border: 1.5px solid rgba(177, 156, 217, 0.22);
+      border-radius: 20px;
+      color: var(--ink);
+      max-width: 100%;
+      box-shadow:
+        inset 0 2px 5px rgba(36, 51, 44, 0.03),
+        0 4px 14px -4px rgba(177, 156, 217, 0.14);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .candy-input:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-color: rgba(255, 105, 180, 0.65);
+      box-shadow:
+        0 0 0 4px rgba(255, 105, 180, 0.18),
+        0 10px 24px -6px rgba(255, 105, 180, 0.28);
+    }
+
+    .candy-input::placeholder {
+      color: rgba(36, 51, 44, 0.44);
+    }
+
+    .drop-zone-active {
+      background-color: rgba(255, 105, 180, 0.16) !important;
+      box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.45), 0 16px 32px -8px rgba(177, 156, 217, 0.35) !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#FF69B4] selection:text-white">
+  <!-- Custom Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-3 left-3 sm:left-auto sm:right-4 z-50 flex flex-col gap-2 max-w-sm ml-auto pointer-events-none"></div>
+
+  <!-- Creative Loading Overlay -->
+  <div id="loading-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#24332C]/45 backdrop-blur-md">
+    <div class="candy-card bg-[#FFFDF9] p-6 sm:p-8 max-w-md w-full text-center relative overflow-hidden">
+      <div class="flex justify-center mb-4" id="loading-svg-holder"></div>
+      <div class="inline-block px-3.5 py-1 rounded-full bg-[#FFD700] text-[#24332C] text-xs font-bold uppercase tracking-wider glow-gold mb-3" id="loading-lang-badge">
+        Perspective Engine
+      </div>
+      <h3 id="loading-message" class="text-lg sm:text-2xl font-bold text-[#24332C] leading-snug mb-2">
+        Jap, kita tengok angle lain...
+      </h3>
+      <p class="text-xs sm:text-sm text-[#24332C]/75 font-medium" id="loading-subtext">
+        Turning your moment into what it actually means.
+      </p>
+      <div class="mt-5 h-2.5 w-full rounded-full bg-[#F8ECD0] shadow-inner overflow-hidden">
+        <div id="loading-progress-bar" class="h-full bg-[#FF69B4] glow-pink transition-all duration-300 rounded-full" style="width: 25%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Remix & Deeper Exploration Modal -->
+  <div id="remix-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#24332C]/45 backdrop-blur-md overflow-y-auto">
+    <div class="candy-card bg-[#FFFDF9] p-5 sm:p-8 max-w-2xl w-full my-6 relative">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-[#FF69B4] glow-pink flex items-center justify-center shrink-0" id="modal-icon-slot"></div>
+          <div class="min-w-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#25AD81] block truncate" id="modal-subtitle">Perspective Remix Studio</span>
+            <h3 class="text-lg sm:text-2xl font-bold text-[#24332C] leading-tight" id="modal-title">Shift the Angle</h3>
+          </div>
+        </div>
+        <button onclick="closeModal()" class="candy-pill w-10 h-10 bg-white text-[#24332C] flex items-center justify-center font-bold shrink-0" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#24332C" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div id="app" class="min-h-screen flex flex-col w-full max-w-full overflow-x-hidden">
+    <div class="flex-1 flex items-center justify-center p-6">
+      <div class="candy-card bg-white p-6 text-center max-w-sm w-full">
+        <p class="font-bold text-[#24332C] text-lg">Loading Perspective Studio...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================================
+    // 1. CUSTOM INLINE SVG ARTWORK SYSTEM (ZERO EMOJIS, ZERO TRIANGLES/EYES)
+    // ============================================================================
+    const SVG = {
+      logo(size = 38) {
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="filter: drop-shadow(0 6px 14px rgba(255, 105, 180, 0.36));">
+            <rect x="2" y="2" width="60" height="60" rx="19" fill="#FFFFFF"/>
+            <circle cx="24" cy="24" r="11.5" fill="#FF69B4" fill-opacity="0.95"/>
+            <circle cx="40" cy="24" r="11.5" fill="#87CEEB" fill-opacity="0.95"/>
+            <circle cx="24" cy="40" r="11.5" fill="#B19CD9" fill-opacity="0.95"/>
+            <circle cx="40" cy="40" r="11.5" fill="#FFD700" fill-opacity="0.95"/>
+            <circle cx="32" cy="32" r="7.5" fill="#F8ECD0"/>
+            <circle cx="32" cy="32" r="3.4" fill="#25AD81"/>
+          </svg>
+        `;
+      },
+
+      heroIllustration() {
+        return `
+          <svg viewBox="0 0 320 220" class="w-full max-w-[280px] sm:max-w-[310px] h-auto animate-float-slow" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="filter: drop-shadow(0 16px 28px rgba(177, 156, 217, 0.32));">
+            <defs>
+              <radialGradient id="heroAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF69B4" stop-opacity="0.45"/>
+                <stop offset="55%" stop-color="#B19CD9" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#87CEEB" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <ellipse cx="160" cy="114" rx="145" ry="96" fill="url(#heroAura)"/>
+            <ellipse cx="174" cy="112" rx="108" ry="74" fill="#87CEEB" fill-opacity="0.32"/>
+
+            <rect x="26" y="26" width="82" height="48" rx="24" fill="#FF69B4"/>
+            <circle cx="53" cy="50" r="4.5" fill="#FFD700"/>
+            <circle cx="67" cy="50" r="4.5" fill="#FFFFFF"/>
+            <circle cx="81" cy="50" r="4.5" fill="#87CEEB"/>
+            <circle cx="44" cy="83" r="5.5" fill="#B19CD9"/>
+            <circle cx="35" cy="94" r="3.8" fill="#FFD700"/>
+
+            <g transform="translate(104, 44)">
+              <rect x="8" y="12" width="104" height="114" rx="30" fill="#B19CD9" fill-opacity="0.9"/>
+              <rect x="0" y="4" width="104" height="114" rx="30" fill="#FFFFFF"/>
+              <circle cx="42" cy="46" r="13.5" fill="#FF69B4" fill-opacity="0.95"/>
+              <circle cx="62" cy="46" r="13.5" fill="#87CEEB" fill-opacity="0.95"/>
+              <circle cx="42" cy="66" r="13.5" fill="#B19CD9" fill-opacity="0.95"/>
+              <circle cx="62" cy="66" r="13.5" fill="#FFD700" fill-opacity="0.95"/>
+              <circle cx="52" cy="56" r="8" fill="#F8ECD0"/>
+              <circle cx="52" cy="56" r="3.5" fill="#25AD81"/>
+              <line x1="26" y1="92" x2="78" y2="92" stroke="#87CEEB" stroke-width="4" stroke-linecap="round"/>
+              <line x1="34" y1="102" x2="70" y2="102" stroke="#FF69B4" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <g transform="translate(226, 114)">
+              <path d="M44 17H51C56.5 17 60 20.5 60 25.5C60 30.5 56.5 34 51 34H44" stroke="#87CEEB" stroke-width="5" stroke-linecap="round"/>
+              <rect x="6" y="10" width="40" height="44" rx="16" fill="#87CEEB"/>
+              <rect x="13" y="21" width="26" height="10" rx="5" fill="#FFD700"/>
+              <path d="M18 3C18 0 21 0 21 -3M30 3C30 0 33 0 33 -3" stroke="#FF69B4" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+
+            <path d="M254 32C256 43 261 48 272 50C261 52 256 57 254 68C252 57 247 52 236 50C247 48 252 43 254 32Z" fill="#FFD700"/>
+            <circle cx="48" cy="148" r="8.5" fill="#B19CD9"/>
+            <circle cx="84" cy="182" r="6.5" fill="#FF69B4"/>
+            <circle cx="216" cy="184" r="5.5" fill="#25AD81"/>
+          </svg>
+        `;
+      },
+
+      dumpIllustration() {
+        return `
+          <svg viewBox="0 0 180 106" class="w-32 sm:w-36 h-auto mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="filter: drop-shadow(0 10px 20px rgba(177, 156, 217, 0.28));">
+            <rect x="34" y="28" width="112" height="64" rx="24" fill="#B19CD9"/>
+            <rect x="44" y="18" width="92" height="56" rx="20" fill="#FFFFFF"/>
+            <circle cx="90" cy="45" r="15" fill="#87CEEB"/>
+            <path d="M90 52V37M90 37L83 44M90 37L97 44" stroke="#FF69B4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="40" r="8" fill="#FFD700"/>
+            <circle cx="156" cy="36" r="7.5" fill="#25AD81"/>
+            <circle cx="150" cy="84" r="6.5" fill="#FF69B4"/>
+          </svg>
+        `;
+      },
+
+      loadingBloom() {
+        return `
+          <svg width="96" height="96" viewBox="0 0 96 96" class="animate-spin-bloom" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="filter: drop-shadow(0 12px 24px rgba(255, 105, 180, 0.42));">
+            <circle cx="48" cy="48" r="42" fill="#FFFFFF" fill-opacity="0.88"/>
+            <circle cx="36" cy="36" r="15.5" fill="#FF69B4" fill-opacity="0.95"/>
+            <circle cx="60" cy="36" r="15.5" fill="#87CEEB" fill-opacity="0.95"/>
+            <circle cx="36" cy="60" r="15.5" fill="#B19CD9" fill-opacity="0.95"/>
+            <circle cx="60" cy="60" r="15.5" fill="#FFD700" fill-opacity="0.95"/>
+            <circle cx="48" cy="48" r="10" fill="#F8ECD0"/>
+            <circle cx="48" cy="48" r="4.4" fill="#25AD81"/>
+          </svg>
+        `;
+      },
+
+      icon(name, cls = 'w-5 h-5') {
+        const icons = {
+          home: `
+            <path d="M3.5 11L12 3.5L20.5 11V19C20.5 20.1 19.6 21 18.5 21H5.5C4.4 21 3.5 20.1 3.5 19V11Z" fill="#87CEEB"/>
+            <path d="M9.5 21V14.5H14.5V21" fill="#FF69B4"/>
+            <circle cx="12" cy="9.5" r="2" fill="#FFD700"/>
+          `,
+          dump: `
+            <rect x="4" y="13" width="16" height="7.5" rx="3.5" fill="#B19CD9"/>
+            <circle cx="12" cy="8.5" r="5.5" fill="#FF69B4"/>
+            <path d="M12 6V11M12 11L9.8 8.8M12 11L14.2 8.8" stroke="#FFD700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          `,
+          clover: `
+            <circle cx="9" cy="9" r="4.8" fill="#FF69B4"/>
+            <circle cx="15" cy="9" r="4.8" fill="#87CEEB"/>
+            <circle cx="9" cy="15" r="4.8" fill="#B19CD9"/>
+            <circle cx="15" cy="15" r="4.8" fill="#FFD700"/>
+            <circle cx="12" cy="12" r="2.6" fill="#25AD81"/>
+          `,
+          diary: `
+            <rect x="4.5" y="3" width="15" height="18" rx="4" fill="#B19CD9"/>
+            <rect x="7" y="5.5" width="10" height="5" rx="2" fill="#FFD700"/>
+            <path d="M8 14H16M8 17.5H13" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          `,
+          mic: `
+            <rect x="8.5" y="2.5" width="7" height="11.5" rx="3.5" fill="#FF69B4"/>
+            <path d="M5 10.5A7 7 0 0 0 19 10.5" stroke="#87CEEB" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M12 17.5V21M8.5 21H15.5" stroke="#25AD81" stroke-width="2.3" stroke-linecap="round"/>
+          `,
+          vault: `
+            <rect x="3.5" y="4.5" width="17" height="15" rx="4.5" fill="#87CEEB"/>
+            <circle cx="12" cy="12" r="4.5" fill="#FFD700"/>
+            <circle cx="12" cy="12" r="2" fill="#FF69B4"/>
+          `,
+          heart: `
+            <path d="M12 20.5S4.5 15.8 4.5 10.3A4.3 4.3 0 0 1 8.8 6C10.3 6 11.5 6.7 12 7.8C12.5 6.7 13.7 6 15.2 6A4.3 4.3 0 0 1 19.5 10.3C19.5 15.8 12 20.5 12 20.5Z" fill="#FF69B4"/>
+          `,
+          heartFilled: `
+            <path d="M12 20.5S4.5 15.8 4.5 10.3A4.3 4.3 0 0 1 8.8 6C10.3 6 11.5 6.7 12 7.8C12.5 6.7 13.7 6 15.2 6A4.3 4.3 0 0 1 19.5 10.3C19.5 15.8 12 20.5 12 20.5Z" fill="#FFD700"/>
+          `,
+          history: `
+            <circle cx="12" cy="12" r="9" fill="#B19CD9"/>
+            <path d="M12 7.5V12L15.2 14" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          `,
+          folder: `
+            <path d="M3.5 7.5A2.5 2.5 0 0 1 6 5H9.5L11.5 7H18A2.5 2.5 0 0 1 20.5 9.5V17.5A2.5 2.5 0 0 1 18 20H6A2.5 2.5 0 0 1 3.5 17.5V7.5Z" fill="#FFD700"/>
+            <rect x="6.5" y="10.5" width="11" height="6" rx="2" fill="#FFFFFF"/>
+          `,
+          settings: `
+            <circle cx="12" cy="12" r="8.5" fill="#B19CD9"/>
+            <circle cx="12" cy="12" r="3.8" fill="#FFD700"/>
+            <path d="M12 2V4.5M12 19.5V22M2 12H4.5M19.5 12H22" stroke="#FF69B4" stroke-width="2.4" stroke-linecap="round"/>
+          `,
+          remix: `
+            <rect x="3" y="4" width="18" height="16" rx="5.5" fill="#B19CD9"/>
+            <path d="M7 9.5H16L13.5 7M17 14.5H8L10.5 17" stroke="#FFD700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          `,
+          copy: `
+            <rect x="8" y="8" width="11.5" height="11.5" rx="3" fill="#87CEEB"/>
+            <rect x="4.5" y="4.5" width="11.5" height="11.5" rx="3" fill="#FFD700"/>
+          `,
+          bookmark: `
+            <path d="M6 4.5A2 2 0 0 1 8 2.5H16A2 2 0 0 1 18 4.5V21L12 17L6 21V4.5Z" fill="#FF69B4"/>
+            <circle cx="12" cy="9.5" r="2.3" fill="#FFD700"/>
+          `,
+          layers: `
+            <rect x="4" y="4" width="16" height="5" rx="2.5" fill="#FF69B4"/>
+            <rect x="4" y="10" width="16" height="5" rx="2.5" fill="#87CEEB"/>
+            <rect x="4" y="16" width="16" height="5" rx="2.5" fill="#FFD700"/>
+          `,
+          export: `
+            <rect x="4" y="13.5" width="16" height="7" rx="3.5" fill="#87CEEB"/>
+            <path d="M12 14V4M12 4L8.5 7.5M12 4L15.5 7.5" stroke="#FF69B4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          `,
+          shuffle: `
+            <circle cx="7" cy="7" r="3.4" fill="#FFD700"/>
+            <circle cx="17" cy="17" r="3.4" fill="#87CEEB"/>
+            <path d="M16 4H20V8M4 20L20 4M15 15L20 20" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          `,
+          search: `
+            <circle cx="11" cy="11" r="7" fill="#87CEEB"/>
+            <path d="M16 16L20.5 20.5" stroke="#FF69B4" stroke-width="2.6" stroke-linecap="round"/>
+          `,
+          trash: `
+            <path d="M4.5 7H19.5M9.5 7V4.5H14.5V7" stroke="#FF69B4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.5 7L7.5 20H16.5L17.5 7H6.5Z" fill="#F5B5C9"/>
+          `,
+          plus: `
+            <circle cx="12" cy="12" r="9.5" fill="#FFD700"/>
+            <path d="M12 8V16M8 12H16" stroke="#24332C" stroke-width="2.4" stroke-linecap="round"/>
+          `,
+          menu: `
+            <path d="M4 7H20" stroke="#FF69B4" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M4 12H20" stroke="#87CEEB" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M4 17H20" stroke="#B19CD9" stroke-width="2.8" stroke-linecap="round"/>
+          `,
+          chevronLeft: `<path d="M15 18L9 12L15 6" stroke="#24332C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+          chevronRight: `<path d="M9 18L15 12L9 6" stroke="#24332C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+          lens: `
+            <circle cx="11" cy="11" r="7.5" fill="#87CEEB"/>
+            <circle cx="11" cy="11" r="3.4" fill="#FFD700"/>
+            <path d="M16.5 16.5L20.5 20.5" stroke="#FF69B4" stroke-width="2.5" stroke-linecap="round"/>
+          `,
+          check: `
+            <circle cx="12" cy="12" r="9.5" fill="#25AD81"/>
+            <path d="M8 12.2L10.8 15L16.5 9" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          `,
+          globe: `
+            <circle cx="12" cy="12" r="9.5" fill="#87CEEB"/>
+            <path d="M3.5 12H20.5M12 3A14 14 0 0 1 12 21M12 3A14 14 0 0 0 12 21" stroke="#FF69B4" stroke-width="1.9"/>
+          `,
+          key: `
+            <circle cx="8" cy="12" r="4.8" fill="#FFD700"/>
+            <circle cx="8" cy="12" r="1.8" fill="#FF69B4"/>
+            <path d="M12.5 12H20.5M17.5 12V15.5M20.5 12V14.5" stroke="#25AD81" stroke-width="2.4" stroke-linecap="round"/>
+          `
+        };
+        return `<svg class="${cls} shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${icons[name] || icons.clover}</svg>`;
+      }
+    };
+
+    // ============================================================================
+    // 2. CORE TAXONOMIES, MODES, GEMINI MODELS & COLLECTIONS
+    // ============================================================================
+    const STORAGE_KEYS = {
+      LANG: 'ps_language_v9',
+      IDEAS: 'ps_vault_ideas_v9',
+      DIARY: 'ps_content_diary_v9',
+      VOICEOVERS: 'ps_voiceovers_v9',
+      HISTORY: 'ps_originality_history_v9',
+      COLLECTIONS: 'ps_collections_v9',
+      API_CONFIG: 'ps_api_config_v9',
+      CURRENT_BATCH: 'ps_current_batch_v9'
+    };
+
+    const GEMINI_MODELS = [
+      {
+        id: 'gemini-3-flash-preview',
+        name: 'Gemini 3 Flash Preview',
+        tag: 'Recommended • Fast & Creative',
+        desc: 'Sharp, natural Manglish & English perspectives with fast response speed.'
+      },
+      {
+        id: 'gemini-2.5-flash',
+        name: 'Gemini 2.5 Flash',
+        tag: 'Balanced Everyday Mode',
+        desc: 'Great for rapid brain dumps, daily observations, and voiceover scripts.'
+      },
+      {
+        id: 'gemini-2.5-pro',
+        name: 'Gemini 2.5 Pro',
+        tag: 'Deep Psychological Layers',
+        desc: 'Best for Rabbit Hole explorations, human behaviour, and longer reflections.'
+      },
+      {
+        id: 'gemini-3.1-pro-preview',
+        name: 'Gemini 3.1 Pro Preview',
+        tag: 'Ultra Nuanced Reasoning',
+        desc: 'Maximum depth for complex idea collisions and subtle re-angles.'
+      }
+    ];
+
+    const GENERATION_MODES = [
+      { id: 'MODE_A', code: 'Mode A', name: 'The Moment', desc: 'Transform an ordinary real-life moment into unexpected perspectives.', color: 'bg-[#FF69B4] text-white glow-pink' },
+      { id: 'MODE_B', code: 'Mode B', name: 'Business Reality', desc: 'Transform business experiences into honest, unexpected observations.', color: 'bg-[#25AD81] text-white glow-emerald' },
+      { id: 'MODE_C', code: 'Mode C', name: 'Working Mom Perspective', desc: 'Explore the reality of being a working mother building something of her own.', color: 'bg-[#B19CD9] text-[#24332C] glow-lavender' },
+      { id: 'MODE_D', code: 'Mode D', name: 'Human Behaviour', desc: 'Explore the psychology behind business, money, work, social media, and life.', color: 'bg-[#87CEEB] text-[#24332C] glow-sky' },
+      { id: 'MODE_E', code: 'Mode E', name: 'The Unpopular Perspective', desc: 'Challenge common assumptions and conventional online advice.', color: 'bg-[#FFD700] text-[#24332C] glow-gold' },
+      { id: 'MODE_F', code: 'Mode F', name: 'The Content Diary', desc: 'Transform quiet daily moments into relatable content opportunities.', color: 'bg-[#ED74A7] text-white glow-pink' },
+      { id: 'MODE_G', code: 'Mode G', name: 'Idea Collision', desc: 'Combine two unrelated thoughts and discover unexpected perspectives.', color: 'bg-[#B7D7A3] text-[#24332C] glow-emerald' },
+      { id: 'MODE_H', code: 'Mode H', name: 'The Rabbit Hole', desc: 'Take one idea and explore multiple deeper psychological layers.', color: 'bg-[#F5B5C9] text-[#24332C] glow-pink' }
+    ];
+
+    const PERSPECTIVE_CATEGORIES = [
+      'The Uncomfortable Truth',
+      'The Hidden Psychology',
+      'The Unexpected Reframe',
+      'The Contradiction',
+      'The Human Observation',
+      'The Working Mom Perspective',
+      'The Business Reality',
+      'The POV Shift',
+      'The Thing Nobody Says',
+      'The Reverse Perspective',
+      'The Micro-Observation',
+      'The Emotional Undercurrent',
+      'The Social Observation',
+      'The Paradox',
+      'The Second-Order Effect',
+      'The Blind Spot',
+      'The Unexpected Connection',
+      'The Irony',
+      'The Reverse Advice',
+      'The Future Perspective',
+      'The What-If',
+      'The Identity Shift',
+      'The Customer Perspective',
+      'The Entrepreneur Perspective',
+      'The Money Perspective',
+      'The Ambition Perspective',
+      'The Invisible Struggle'
+    ];
+
+    const CONTENT_FORMATS = [
+      'Surprise Me',
+      'Text post',
+      'POV',
+      'Voiceover',
+      'Silent video with text',
+      'Photo caption',
+      'Carousel',
+      'Reel',
+      'TikTok',
+      'Thread',
+      'Story',
+      'Observation post',
+      'Conversational post',
+      'Mini essay',
+      'Hook + body + ending'
+    ];
+
+    const QUICK_CATEGORIES = [
+      { label: 'Business', prompt: 'Kenapa ek ramai sangat nak duit tapi taknak keluar modal, taknak promote. Dah tu macam mana?' },
+      { label: 'Working Mom', prompt: 'Penat kan jadi mak? Semua benda letak atas kepala. Kalau ada duit sendiri percayalah, akan rasa lebih ringan.' },
+      { label: 'Content', prompt: 'I’d share my perspective, not my day. Nobody cares what time I woke up — they care what that ordinary moment actually revealed.' },
+      { label: 'Money', prompt: 'Sedih kan kalau kerja lebih 5 tahun tapi savings pun takde. Buat business 3 bulan dapat RM20k. Savings terus 5 angka!' },
+      { label: 'Marketing', prompt: 'Stop inventing a brand new product every time sales feel quiet — 90% of your audience hasn’t even seen the one you already built.' },
+      { label: 'Human Behaviour', prompt: 'Ramai orang nak hasil luar biasa, tapi bila diminta konsisten promote benda yang sama selama 30 hari, terus rasa malu atau bosan.' },
+      { label: 'Life', prompt: 'Sedihnya jadi perempuan kalau keinginan sendiri semua kena letak tepi demi keluarga.' },
+      { label: 'Random Thoughts', prompt: 'Sometimes what we call laziness is just our brain refusing to execute a plan we made when we had twice the energy.' }
+    ];
+
+    const DEFAULT_COLLECTIONS = [
+      'Digital Business',
+      'Working Mom',
+      'Business Struggles',
+      'Content Ideas',
+      'Marketing',
+      'Money',
+      'Human Behaviour',
+      'Random Thoughts',
+      'Voiceovers',
+      'Uncomfortable Truths',
+      'Future Content',
+      'Unfinished Ideas'
+    ];
+
+    const REMIX_MODIFIERS = [
+      'More relatable',
+      'More unexpected',
+      'More intellectual',
+      'More emotional',
+      'More funny',
+      'More uncomfortable',
+      'More business-oriented',
+      'More working-mom relatable',
+      'More conversational',
+      'More observational',
+      'More sarcastic',
+      'More subtle',
+      'More human',
+      'More provocative',
+      'More specific',
+      'More universal',
+      'Less dramatic',
+      'Less motivational',
+      'Less generic'
+    ];
+
+    const LOADING_MESSAGES = {
+      ENGLISH: [
+        'Looking beyond the obvious...',
+        'Finding what this moment actually means...',
+        'Distilling the human truth underneath...',
+        'Turning an ordinary moment into a sharp perspective...',
+        'Looking for the angle nobody noticed...'
+      ],
+      MANGLISH: [
+        'Jap, kita tengok angle lain...',
+        'Apa sebenarnya maksud kat sebalik moment ni?',
+        'Looking beyond the obvious...',
+        'Cari perspective yang orang tak nampak...',
+        'Haa, interesting ni. Let’s explore...',
+        'Susun sudut pandang yang jujur & tajam...'
+      ]
+    };
+
+    // ============================================================================
+    // 3. SAFE STORAGE & APPLICATION STATE MANAGEMENT
+    // ============================================================================
+    const safeStorage = {
+      memory: {},
+      get(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(this.memory, key) ? this.memory[key] : null;
+        }
+      },
+      set(key, val) {
+        this.memory[key] = val;
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+    };
+
+    function safeJsonParse(raw, fallback) {
+      if (!raw) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    const state = {
+      language: safeStorage.get(STORAGE_KEYS.LANG) || 'MANGLISH',
+      activeTab: 'home',
+      sidebarCollapsed: false,
+      mobileMenuOpen: false,
+
+      rawInput: '',
+      collisionInputB: '',
+      selectedMode: 'MODE_A',
+      ideaCount: 5,
+      selectedFormat: 'Surprise Me',
+      activeLength: 'MEDIUM',
+      uploadedFiles: [],
+
+      isGenerating: false,
+      currentBatch: safeJsonParse(safeStorage.get(STORAGE_KEYS.CURRENT_BATCH), []),
+      selectedIdeaId: null,
+
+      vaultIdeas: safeJsonParse(safeStorage.get(STORAGE_KEYS.IDEAS), []),
+      diaryEntries: safeJsonParse(safeStorage.get(STORAGE_KEYS.DIARY), []),
+      voiceovers: safeJsonParse(safeStorage.get(STORAGE_KEYS.VOICEOVERS), []),
+      generationHistory: safeJsonParse(safeStorage.get(STORAGE_KEYS.HISTORY), []),
+      collections: safeJsonParse(safeStorage.get(STORAGE_KEYS.COLLECTIONS), [...DEFAULT_COLLECTIONS]),
+
+      vaultSearch: '',
+      vaultCollectionFilter: 'ALL',
+      vaultFormatFilter: 'ALL',
+      vaultSort: 'DATE_DESC',
+
+      diaryMoment: '',
+      diaryThought: '',
+      diaryObservation: '',
+      diaryPerspective: '',
+      diaryAnonymise: true,
+
+      voTopic: '',
+      voDuration: '30 seconds',
+      currentVoiceover: null,
+
+      apiConfig: safeJsonParse(safeStorage.get(STORAGE_KEYS.API_CONFIG), {
+        enabled: true,
+        model: 'gemini-3-flash-preview',
+        customModel: '',
+        apiKey: ''
+      }),
+      fetchedModels: [],
+      isFetchingModels: false
+    };
+
+    function persistState() {
+      safeStorage.set(STORAGE_KEYS.LANG, state.language);
+      safeStorage.set(STORAGE_KEYS.IDEAS, JSON.stringify(state.vaultIdeas));
+      safeStorage.set(STORAGE_KEYS.DIARY, JSON.stringify(state.diaryEntries));
+      safeStorage.set(STORAGE_KEYS.VOICEOVERS, JSON.stringify(state.voiceovers));
+      safeStorage.set(STORAGE_KEYS.HISTORY, JSON.stringify(state.generationHistory));
+      safeStorage.set(STORAGE_KEYS.COLLECTIONS, JSON.stringify(state.collections));
+      safeStorage.set(STORAGE_KEYS.API_CONFIG, JSON.stringify(state.apiConfig));
+      safeStorage.set(STORAGE_KEYS.CURRENT_BATCH, JSON.stringify(state.currentBatch));
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function generateId(prefix = 'ps') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function formatDateShort(ts) {
+      try {
+        return new Date(ts).toLocaleDateString('en-MY', { day: 'numeric', month: 'short' });
+      } catch (e) {
+        return 'Today';
+      }
+    }
+
+    function getActiveGeminiModel() {
+      if (state.apiConfig.model === 'CUSTOM' && state.apiConfig.customModel && state.apiConfig.customModel.trim()) {
+        return state.apiConfig.customModel.trim();
+      }
+      return state.apiConfig.model || 'gemini-3-flash-preview';
+    }
+
+    function isLiveGeminiReady() {
+      return Boolean(state.apiConfig.enabled && state.apiConfig.apiKey && state.apiConfig.apiKey.trim());
+    }
+
+    function syncActiveTextInputs() {
+      const homeEl = document.getElementById('home-main-input');
+      if (homeEl && typeof homeEl.value === 'string') {
+        state.rawInput = homeEl.value;
+      }
+      const dumpEl = document.getElementById('dump-main-input');
+      if (dumpEl && typeof dumpEl.value === 'string') {
+        state.rawInput = dumpEl.value;
+      }
+      const studioEl = document.getElementById('studio-inline-input');
+      if (studioEl && typeof studioEl.value === 'string') {
+        state.rawInput = studioEl.value;
+      }
+      const voEl = document.getElementById('vo-topic-input');
+      if (voEl && typeof voEl.value === 'string') {
+        state.voTopic = voEl.value;
+      }
+    }
+
+    // ============================================================================
+    // 4. SEED INITIAL CONTENT SO FIRST VIEW IS NEVER EMPTY
+    // ============================================================================
+    function seedInitialWorkspaceIfEmpty() {
+      if (state.currentBatch.length === 0) {
+        const starter = generateLocalPerspectives({
+          rawText: 'Kenapa ek ramai sangat nak duit tapi taknak keluar modal, taknak promote. Dah tu macam mana?',
+          mode: 'MODE_B',
+          count: 3,
+          format: 'Surprise Me'
+        });
+        state.currentBatch = starter;
+      }
+
+      if (state.vaultIdeas.length === 0) {
+        const starterVault = generateLocalPerspectives({
+          rawText: 'Penat kan jadi mak? Semua benda letak atas kepala. Kalau ada duit sendiri percayalah, akan rasa lebih ringan.',
+          mode: 'MODE_C',
+          count: 2,
+          format: 'Observation post'
+        });
+        starterVault[0].favourite = true;
+        starterVault[0].collection = 'Working Mom';
+        starterVault[1].collection = 'Money';
+        state.vaultIdeas = starterVault;
+      }
+
+      if (state.diaryEntries.length === 0) {
+        state.diaryEntries = [
+          {
+            id: 'diary_seed_1',
+            createdAt: Date.now() - 86400000,
+            anonymised: true,
+            moment: 'Leaving work at 3pm while everyone watches you go.',
+            thought: 'Why do I feel guilty leaving on time even when my work is already done?',
+            observation: 'Workplaces often measure visibility rather than actual output.',
+            perspective: 'What it’s like to juggle ambition with being a present mum, and the guilt that comes with both.'
+          }
+        ];
+      }
+
+      persistState();
+    }
+
+    // ============================================================================
+    // 5. CONTEXT-AWARE PERSPECTIVE ENGINE (OFFLINE + GEMINI API)
+    // ============================================================================
+    function detectUserScenario(rawText) {
+      const clean = (rawText || '').replace(/\s+/g, ' ').trim();
+      const lower = clean.toLowerCase();
+
+      // Scenario 1: Want money / results but refuse capital or promotion ("nak duit tapi taknak keluar modal, taknak promote")
+      if (
+        (lower.includes('modal') || lower.includes('promote') || lower.includes('promot') || lower.includes('marketing')) &&
+        (lower.includes('taknak') || lower.includes('tak nak') || lower.includes('malas') || lower.includes('malu') || lower.includes('duit'))
+      ) {
+        return 'NO_CAPITAL_NO_PROMOTE';
+      }
+
+      // Scenario 2: Salary years vs Business months & savings jump ("kerja lebih 5 tahun... buat business 3 bulan... RM20k... 5 angka")
+      if (
+        (lower.includes('savings') || lower.includes('simpanan') || lower.includes('gaji') || lower.includes('kerja')) &&
+        (lower.includes('business') || lower.includes('bisnes') || lower.includes('rm') || lower.includes('angka') || lower.includes('bulan'))
+      ) {
+        return 'SALARY_VS_BUSINESS_SAVINGS';
+      }
+
+      // Scenario 3: Motherhood mental load + having own money ("penat jadi mak... semua benda letak atas kepala... ada duit sendiri")
+      if (
+        (lower.includes('mak') || lower.includes('ibu') || lower.includes('mom') || lower.includes('anak')) &&
+        (lower.includes('penat') || lower.includes('kepala') || lower.includes('duit sendiri') || lower.includes('beban') || lower.includes('ringan'))
+      ) {
+        return 'MOTHER_MENTAL_LOAD_OWN_MONEY';
+      }
+
+      // Scenario 4: Woman sacrificing self-desires for family ("sedihnya jadi perempuan... keinginan sendiri kena letak tepi demi keluarga")
+      if (
+        (lower.includes('perempuan') || lower.includes('wanita') || lower.includes('isteri')) &&
+        (lower.includes('keinginan') || lower.includes('letak tepi') || lower.includes('keluarga') || lower.includes('korban'))
+      ) {
+        return 'WOMAN_SELF_SACRIFICE';
+      }
+
+      // Scenario 5: Digital products transformation without sacrificing day job & kids
+      if (lower.includes('digital product') || lower.includes('produk digital')) {
+        return 'DIGITAL_PRODUCTS_LEVERAGE';
+      }
+
+      return 'CUSTOM_OBSERVATION';
+    }
+
+    function buildScenarioBlueprints(scenario, cleanInput) {
+      if (scenario === 'NO_CAPITAL_NO_PROMOTE') {
+        return [
+          {
+            category: 'The Contradiction',
+            collection: 'Business Struggles',
+            momentEn: 'Watching people say they desperately want extra income while refusing to invest a cent or promote publicly.',
+            momentMg: 'Tengok ramai orang cakap nak sangat tambah duit, tapi modal pun berkira dan nak promote pun segan.',
+            whatItMeansEn: 'Most people aren’t afraid of hard work — they’re terrified of looking silly in front of people they know.',
+            whatItMeansMg: 'Ramai bukan malas kerja, tapi sebenarnya takut nampak terhegeh-hegeh depan kawan dan kenalan sendiri.',
+            hookEn: 'Wanting extra income without capital and without promoting isn’t a business strategy — it’s waiting for a miracle.',
+            hookMg: 'Nak duit tapi taknak keluar modal, taknak promote — tu bukan strategi bisnes, tu tengah tunggu keajaiban.',
+            shortEn: 'Everyone wants the results of a business owner.\nAlmost nobody wants the awkwardness of promoting something before anyone claps.',
+            shortMg: 'Semua orang nak hasil macam orang berniaga.\nTapi sikit sangat yang sanggup hadap rasa awkward promote masa belum ada orang tepuk tangan.',
+            mediumEn: 'Funny thing about human behaviour:\n\nPeople will happily spend money on things that distract them, yet hesitate to put even small capital into something that could pay them back.\n\nAnd when it comes to promoting? Suddenly everyone gets shy. Truth is, nobody can buy what you’re too embarrassed to mention.',
+            mediumMg: 'Pelik kan perangai manusia ni:\n\nKalau bab beli benda yang bagi seronok sekejap, laju je keluar duit. Tapi bila bab keluar modal sikit untuk ilmu atau bisnes sendiri, terus fikir sepuluh kali.\n\nLepas tu bab promote pun segan. Realistically, macam mana orang nak beli kalau tuan punya bisnes sendiri malu nak cerita?',
+            longEn: 'Here’s the quiet contradiction nobody likes admitting:\n\nA lot of people say they want financial breathing room, yet they draw the line at two non-negotiable things — putting skin in the game and letting people know what they offer.\n\nUsually it isn’t laziness. It’s ego protection. If you never promote loudly and never invest properly, you can tell yourself “I didn’t really try” when nothing happens.\n\nBut if you actually want things to move, you have to choose: protect your ego in silence, or be willing to look like a beginner in public.',
+            longMg: 'Ni hakikat yang ramai tak suka dengar tapi memang berlaku depan mata:\n\nRamai cakap nak ubah kewangan, nak ada duit lebih. Tapi bila sampai bab keluar modal sikit dan konsisten promote, terus tarik handbrake.\n\nSebenarnya bukan sebab tak mampu. Tapi sebab nak jaga ego. Bila kita tak betul-betul melabur dan tak berani promote depan orang, kalau tak jadi nanti senang nak cakap “aku memang tak serius pun.”\n\nTapi kalau betul-betul nak hasil, kena pilih satu je: nak terus jaga air muka dalam diam, atau berani nampak macam beginner sementara bina benda yang bayar balik.',
+            whyEn: 'Calls out the hidden ego protection behind "no capital, no promotion" without sounding like a cliché sales guru.',
+            whyMg: 'Membongkar psikologi jaga ego di sebalik alasan taknak keluar modal dan malu nak promote dengan nada santai tapi tepat.',
+            visualEn: 'Silent clip of closing a notebook or setting down a phone on a wooden café table with calm natural light.',
+            visualMg: 'Video tenang letak telefon atas meja kopi sambil tulis nota ringkas dalam buku.'
+          },
+          {
+            category: 'The Hidden Psychology',
+            collection: 'Human Behaviour',
+            momentEn: 'Noticing why people expect zero-risk, zero-effort income online.',
+            momentMg: 'Perasan kenapa ramai harapkan duit masuk tanpa risiko dan tanpa usaha promosi.',
+            whatItMeansEn: 'Social media shows the lifestyle after leverage is built, hiding the unglamorous season of talking to an empty room.',
+            whatItMeansMg: 'Media sosial cuma tunjuk hasil lepas sistem dah jalan, sampai orang lupa fasa awal kena cakap depan bilik kosong.',
+            hookEn: 'People don’t hate marketing. They hate the feeling of speaking up when nobody is replying yet.',
+            hookMg: 'Orang bukan benci marketing. Orang cuma tak tahan rasa cakap sorang-sorang masa belum ada orang respon.',
+            shortEn: 'Promoting feels uncomfortable because silence feels like rejection.\nOnce you stop taking quiet days personally, everything shifts.',
+            shortMg: 'Promote rasa berat sebab sunyi tu rasa macam kena reject.\nBila kau berhenti ambil hati hari yang sunyi, baru bisnes mula jalan.',
+            mediumEn: 'When someone says “I don’t want to promote,” what they usually mean is: “I don’t want to feel ignored.”\n\nEvery business starts with a season where you talk about your offer more times than people buy it. That’s not failure — that’s just the entry fee.',
+            mediumMg: 'Bila orang cakap “aku taknak promote lah,” maksud sebenar dia selalunya: “aku takut rasa malu kalau tak ada orang layan.”\n\nSemua bisnes mula dengan fasa kau ulang cerita pasal produk kau berkali-kali sebelum orang mula percaya. Itu bukan gagal — itu yuran masuk yang semua kena bayar.',
+            longEn: 'Think about how weird our expectations have become:\n\nIn any offline shop, nobody opens a stall, pulls the shutter halfway down, refuses to put up a signboard, and wonders why no customers walk in.\n\nYet online, people expect money to appear without capital, without visibility, and without repetition. Visibility is the signboard. If you refuse to put it up, you can’t blame the street for walking past.',
+            longMg: 'Cuba fikir logik mudah ni:\n\nKalau orang buka kedai fizikal, takkan dia buka pintu separuh, tak letak papan tanda, lepas tu pelik kenapa pelanggan tak masuk?\n\nTapi bila online, ramai harap duit masuk tanpa modal, tanpa tunjuk muka atau suara, dan tanpa ulang cerita. Promosi tu sebenarnya papan tanda kedai kau. Kalau papan tanda pun kau sorok, jangan hairan kenapa orang lalu sebelah macam tak nampak.',
+            whyEn: 'Uses the relatable offline signboard analogy so the contradiction becomes instantly obvious.',
+            whyMg: 'Guna analogi papan tanda kedai supaya kontradiksi antara nak duit tapi sorok produk nampak jelas tanpa perlu membebel.',
+            visualEn: 'Walking past quiet shopfronts in the morning before shutters fully open.',
+            visualMg: 'Rakaman berjalan lalu depan deretan kedai pagi-pagi sebelum papan tanda dibuka.'
+          },
+          {
+            category: 'The Business Reality',
+            collection: 'Digital Business',
+            momentEn: 'Reflecting on what actually separates people who make money from those who only wish for it.',
+            momentMg: 'Fikir balik apa beza sebenar orang yang betul-betul dapat hasil dengan yang sekadar berharap.',
+            whatItMeansEn: 'Money follows exchange: you either invest money, time, or visibility — zero input always equals zero output.',
+            whatItMeansMg: 'Duit datang daripada pertukaran nilai: sama ada keluar modal duit, masa, atau keberanian tunjuk nilai — kosong input tetap kosong hasil.',
+            hookEn: 'If you have zero capital, your visibility has to be your capital. You can’t refuse both.',
+            hookMg: 'Kalau modal duit tak ada, keberanian promote tulah modal kau. Tak boleh dua-dua kau tolak tepi.',
+            shortEn: 'No money capital? Use effort and visibility.\nNo effort and no visibility? Then be honest that you’re just browsing dreams.',
+            shortMg: 'Tak ada modal duit? Guna modal tenaga dan promosi.\nDua-dua taknak keluar? Jujur je yang kau cuma tengah berangan.',
+            mediumEn: 'Business doesn’t require a massive bank account to start, especially with digital products.\n\nWhat it does require is a trade. If you’re starting with minimal money, you pay with consistency and promotion. Refusing both is like wanting a harvest without planting a single seed.',
+            mediumMg: 'Nak mula bisnes sekarang — lagi-lagi produk digital — memang tak wajib modal puluh ribu.\n\nTapi tetap kena ada pertukaran. Kalau modal duit kecil, kau bayar dengan konsistensi dan promosi. Kalau modal duit pun taknak, tenaga promote pun taknak, macam mana pokok nak tumbuh kalau sebiji benih pun tak tanam?',
+            longEn: 'Here’s the cleanest rule in building anything from scratch:\n\nYou always pay with either money or visibility. When you have capital, ads and tools buy you reach. When you’re bootstrapping, your voice, your ideas, and your willingness to promote consistently are the currency.\n\nTrying to keep your wallet closed AND your mouth closed at the same time guarantees nothing changes.',
+            longMg: 'Formula paling jujur bila nak mula dari kosong:\n\nKita sentiasa bayar sama ada dengan duit atau dengan keterlihatan. Kalau ada modal besar, iklan boleh tolong sebarkan. Kalau mula kecil-kecilan, suara, idea, dan rajin promote tulah mata wang kau.\n\nKalau dompet pun kunci rapat, mulut pun kunci rapat, memang sampai tahun depan pun baki akaun tetap sama.',
+            whyEn: 'Frames visibility as an alternative currency for bootstrappers.',
+            whyMg: 'Menjadikan promosi sebagai "mata wang ganti" untuk orang yang mula dengan modal kecil.',
+            visualEn: 'Hands typing notes on a laptop next to a half-finished iced latte.',
+            visualMg: 'Tangan menaip nota di laptop sebelah gelas kopi ais.'
+          }
+        ];
+      }
+
+      if (scenario === 'SALARY_VS_BUSINESS_SAVINGS') {
+        return [
+          {
+            category: 'The Money Perspective',
+            collection: 'Money',
+            momentEn: 'Working over 5 years with zero savings left, then building a business that hits RM20k and 5-figure savings in 3 months.',
+            momentMg: 'Kerja lebih 5 tahun tapi savings pun tak ada; buat bisnes 3 bulan dapat RM20k dan savings terus naik 5 angka.',
+            whatItMeansEn: 'A fixed salary is engineered to keep you surviving month-to-month, whereas ownership lets effort compound into actual margin.',
+            whatItMeansMg: 'Gaji tetap memang cukup-cukup untuk survive hujung bulan, tapi bisnes sendiri bagi ruang untuk usaha berganda jadi simpanan sebenar.',
+            hookEn: 'Working 5 years with zero savings isn’t always bad money habits — sometimes it’s a math ceiling.',
+            hookMg: 'Kerja lebih 5 tahun tapi savings pun takde bukan selalu sebab boros — kadang-kadang sebab siling gaji tu memang tak lepas nak bernafas.',
+            shortEn: '5 years of trading time for a fixed paycheck: zero savings.\n3 months of owning something scalable: RM20k and 5-figure savings.',
+            shortMg: '5 tahun tukar masa dengan gaji tetap: savings kosong.\n3 bulan bina bisnes sendiri: RM20k dan savings terus 5 angka.',
+            mediumEn: 'Nobody talks enough about the quiet exhaustion of working for years and watching your bank balance reset to almost zero every single month.\n\nIt’s not because you’re lazy. It’s because fixed income grows in tiny steps while life gets more expensive.\n\nThe moment you build an asset of your own, 3 focused months can do what 5 years of waiting never could.',
+            mediumMg: 'Ramai tak cerita betapa penatnya kerja bertahun-tahun tapi setiap hujung bulan baki akaun reset balik ke angka yang sama.\n\nBukan sebab tak rajin. Tapi sebab gaji tetap naik sikit-sikit sedangkan komitmen hidup makin tinggi.\n\nBila mula bina bisnes sendiri, 3 bulan yang fokus boleh ubah angka simpanan yang 5 tahun makan gaji tak sempat capai.',
+            longEn: 'There is a specific kind of grief in looking back at 5+ years of hard work and realizing you still don’t have a financial cushion to fall back on.\n\nWe’re taught that a steady job is the “safe” route. Yet there is nothing safe about being one emergency away from panic.\n\nWhen you finally step out and build a business that brings in RM20k in 3 months and pushes your savings into 5 figures, the biggest shift isn’t flexing numbers — it’s realizing you were never bad with money. You were just capped.',
+            longMg: 'Ada satu rasa sebak bila tengok balik lebih 5 tahun kita kerja keras, tapi simpanan kecemasan pun masih tak sempat kumpul.\n\nDari dulu kita diajar kerja makan gaji tu paling “selamat”. Padahal tak ada apa yang selamat bila setiap bulan hidup cukup-cukup makan.\n\nBila berani bina bisnes sendiri sampai 3 bulan boleh cecah RM20k dan savings terus masuk 5 angka, benda paling mahal bukan sekadar duit tu — tapi kesedaran yang kau sebenarnya bukan tak pandai urus duit. Kau cuma terkurung dalam sistem gaji yang ada had.',
+            whyEn: 'Reframes the 5-year vs 3-month contrast as a structural income ceiling rather than personal failure.',
+            whyMg: 'Mengupas kontras 5 tahun kerja vs 3 bulan bisnes dari sudut "siling pendapatan" yang buat pembaca rasa difahami.',
+            visualEn: 'Quiet morning view out a window while holding a warm mug, calm reflective mood.',
+            visualMg: 'Pemandangan tenang dari tingkap rumah waktu pagi sambil pegang cawan kopi.'
+          },
+          {
+            category: 'The Reverse Perspective',
+            collection: 'Digital Business',
+            momentEn: 'Seeing how 3 months of business created 5-figure savings after 5 years of stagnation.',
+            momentMg: 'Melihat bagaimana 3 bulan bisnes berjaya kumpul simpanan 5 angka selepas 5 tahun statik.',
+            whatItMeansEn: 'What society labels "risky" (starting a business) turned out to be the only thing that created real financial safety.',
+            whatItMeansMg: 'Benda yang orang luar panggil "berisiko" (buat bisnes) rupanya satu-satunya jalan yang bagi rasa selamat sebenar.',
+            hookEn: 'We call starting a business “risky,” yet working 5 years with zero savings somehow feels normal.',
+            hookMg: 'Kita panggil mula bisnes tu “berisiko,” tapi kerja 5 tahun tanpa sebarang savings kita anggap benda normal.',
+            shortEn: 'The real risk wasn’t starting a business.\nThe real risk was staying another 5 years with nothing saved.',
+            shortMg: 'Risiko sebenar bukan mula berniaga.\nRisiko sebenar ialah tunggu lagi 5 tahun dengan savings yang masih kosong.',
+            mediumEn: 'Isn’t it ironic how everyone warns you about the “risk” of starting a business, yet nobody questions the risk of working 5 years with zero savings?\n\nThree months of ownership built a 5-figure buffer that half a decade of playing it safe couldn’t touch.',
+            mediumMg: 'Ironi kan bila semua orang takutkan kita pasal “risiko” buat bisnes, tapi tak ada siapa persoal risiko kerja 5 tahun tanpa simpanan langsung?\n\nTiga bulan bina bisnes sendiri berjaya kumpul 5 angka yang lima tahun main selamat tak mampu bagi.',
+            longEn: 'We measure risk completely backwards.\n\nStaying in a predictable routine where your savings stay at zero feels comfortable because it’s familiar — not because it’s secure.\n\nWhen 3 months of building your own business generates RM20k and turns your savings into 5 figures, you redefine safety forever: real security comes from knowing you can create income on your own terms.',
+            longMg: 'Cara kita ukur risiko selama ni sebenarnya terbalik.\n\nDuduk dalam rutin yang sama walaupun simpanan kosong rasa selesa cuma sebab kita dah biasa — bukan sebab ia selamat.\n\nBila 3 bulan buat bisnes sendiri berjaya bawa masuk RM20k dan ubah simpanan jadi 5 angka, baru kita faham: rasa selamat sebenar datang bila kita tahu kita mampu cipta pendapatan sendiri.',
+            whyEn: 'Flips the conventional definition of "financial safety vs risk" using the exact 5-year vs 3-month numbers.',
+            whyMg: 'Membalikkan tanggapan biasa tentang "selamat vs berisiko" guna fakta 5 tahun kerja berbanding 3 bulan bisnes.',
+            visualEn: 'Flipping through a simple minimalist planner with clean handwritten milestones.',
+            visualMg: 'Menyelak planner ringkas dengan catatan target bulanan.'
+          }
+        ];
+      }
+
+      if (scenario === 'MOTHER_MENTAL_LOAD_OWN_MONEY') {
+        return [
+          {
+            category: 'The Working Mom Perspective',
+            collection: 'Working Mom',
+            momentEn: 'Feeling the exhaustion of being a mother carrying every household detail in her head, and knowing own income makes life lighter.',
+            momentMg: 'Rasa penat jadi mak bila semua benda letak atas kepala, dan sedar bila ada duit sendiri hidup akan rasa jauh lebih ringan.',
+            whatItMeansEn: 'For a mother, having her own money isn’t about luxury — it’s mental relief and the freedom to buy back energy.',
+            whatItMeansMg: 'Untuk seorang mak, ada duit sendiri bukan soal nak bermewah — tapi ruang bernafas dan kuasa untuk ringankan beban kepala.',
+            hookEn: 'Being a mom is exhausting when every single detail lives in your head. Having your own money doesn’t erase motherhood — it makes it lighter.',
+            hookMg: 'Penat kan jadi mak bila semua benda letak atas kepala? Ada duit sendiri memang tak hilangkan penat, tapi percayalah — hidup rasa jauh lebih ringan.',
+            shortEn: 'A mother’s tired isn’t just physical — it’s carrying 100 invisible tabs open in her head.\nHaving your own money gives you room to breathe.',
+            shortMg: 'Penat seorang mak bukan penat badan je — tapi penat simpan semua benda atas kepala.\nBila ada duit sendiri, barulah kepala ada ruang nak bernafas.',
+            mediumEn: 'Nobody sees half the things a mother carries in her head every day — from what’s running low in the kitchen to everyone’s schedule.\n\nWhen you’re exhausted AND have to think twice before spending a single ringgit for help or rest, the weight doubles.\n\nHaving your own income changes the air in the room. You can order food on hard days, get help without guilt, and breathe.',
+            mediumMg: 'Orang luar tak nampak separuh daripada benda yang mak simpan atas kepala hari-hari — dari barang dapur habis sampai jadual semua orang.\n\nBila badan dah penat, lepas tu nak keluar duit sikit untuk mudahkan urusan pun kena berkira-kira, beban tu jadi dua kali ganda.\n\nPercayalah, bila mak ada duit sendiri, suasana terus berubah. Hari yang terlalu penat, kau boleh order makan atau beli kemudahan tanpa rasa bersalah.',
+            longEn: 'People often misunderstand why mothers want their own income.\n\nIt isn’t about competing with anyone or chasing status. It’s about the invisible mental load of holding an entire household together in your head while feeling financially boxed in.\n\nWhen you earn your own money, the responsibilities don’t magically vanish — you’re still a mom. But suddenly you have options. You can outsource exhaustion, buy convenience on chaotic weeks, and carry life with a much lighter heart.',
+            longMg: 'Ramai salah faham kenapa seorang mak bersungguh nak ada duit sendiri.\n\nBukan sebab nak berlawan dengan sesiapa atau kejar gelaran. Tapi sebab beban mental bila semua urusan rumah dan anak terpaksa simpan atas kepala dalam keadaan kewangan yang terhad.\n\nBila ada pendapatan sendiri, tanggungjawab sebagai mak memang tetap ada. Tapi bezanya sekarang kau ada pilihan. Kau boleh beli masa, mudahkan urusan hari yang kelam-kabut, dan pikul tanggungjawab dengan hati yang jauh lebih ringan.',
+            whyEn: 'Validates the invisible mental load of motherhood and connects personal income directly to emotional relief.',
+            whyMg: 'Menyentuh terus beban mental seorang mak dan mengaitkan duit sendiri dengan kelegaan emosi yang nyata.',
+            visualEn: 'Evening scene tidying toys on the living room floor before sitting down with a warm drink.',
+            visualMg: 'Suasana malam kemas mainan anak di ruang tamu sebelum duduk minum air suam.'
+          },
+          {
+            category: 'The Emotional Undercurrent',
+            collection: 'Working Mom',
+            momentEn: 'Realizing why standard advice like "just rest more" fails tired mothers who lack financial breathing room.',
+            momentMg: 'Sedar kenapa nasihat klise macam "rehatlah dulu" tak jalan untuk mak yang penat fikir semua benda.',
+            whatItMeansEn: 'Rest feels impossible when your brain is constantly calculating costs; financial autonomy creates genuine calm.',
+            whatItMeansMg: 'Susah nak betul-betul rehat kalau otak masih berkira-kira pasal duit; duit sendiri bagi ketenangan sebenar.',
+            hookEn: 'Don’t just tell a tired mom to “rest more” when half the weight on her head comes from not having her own financial breathing room.',
+            hookMg: 'Jangan sekadar suruh mak yang penat tu “rehatlah” kalau separuh beban atas kepala dia datang sebab tak ada duit sendiri.',
+            shortEn: 'You can’t nap away financial stress.\nSometimes the best self-care for a mother is her own steady income.',
+            shortMg: 'Penat fikir duit tak hilang dengan tidur sejam.\nKadang-kadang self-care paling jujur untuk seorang mak ialah ada duit sendiri.',
+            mediumEn: 'When a mom says she’s exhausted from carrying everything in her head, people love saying “take a break.”\n\nRealistically, how do you relax when every small convenience feels like an expense you have to justify? Having your own money lifts that quiet pressure.',
+            mediumMg: 'Bila mak mengadu penat semua benda letak atas kepala, ramai suka cakap “pergi rehat kejap.”\n\nRealistically, macam mana nak tenang kalau setiap benda yang boleh ringankan kerja rasa macam membazir sebab tak ada duit sendiri? Bila ada pendapatan sendiri, tekanan senyap tu terus berkurang.',
+            longEn: 'There is a huge difference between resting with empty pockets and resting with your own financial cushion.\n\nWhen every single task sits on a mother’s shoulders and she doesn’t have income of her own, even asking for help feels heavy.\n\nBuilding your own income stream as a mother isn’t selfish — it’s how you protect your nervous system so your family gets a calmer, lighter version of you.',
+            longMg: 'Beza besar antara rehat dalam keadaan poket kosong dengan rehat bila kau tahu kau ada simpanan sendiri.\n\nBila semua urusan letak atas bahu seorang mak tanpa ada duit sendiri, nak minta tolong atau beli kemudahan pun rasa serba salah.\n\nBina duit sendiri sebagai mak bukan pentingkan diri — tapi cara kita jaga kesihatan mental supaya anak-anak dapat versi mak yang lebih tenang dan ringan.',
+            whyEn: 'Reframes personal income for mothers as nervous-system protection rather than materialism.',
+            whyMg: 'Mengubah perspektif duit sendiri sebagai penjagaan emosi mak, bukan soal materialistik.',
+            visualEn: 'Quiet morning light on a kitchen counter with a coffee mug and phone.',
+            visualMg: 'Cahaya pagi atas meja dapur dengan cawan kopi dan telefon.'
+          }
+        ];
+      }
+
+      if (scenario === 'WOMAN_SELF_SACRIFICE') {
+        return [
+          {
+            category: 'The Emotional Undercurrent',
+            collection: 'Working Mom',
+            momentEn: 'Feeling the quiet sadness of being a woman who constantly puts her own desires aside for her family.',
+            momentMg: 'Rasa sedih jadi perempuan bila keinginan sendiri semua kena letak tepi demi keluarga.',
+            whatItMeansEn: 'Women are praised for silent self-sacrifice, yet disappearing from your own life slowly empties you out.',
+            whatItMeansMg: 'Perempuan sering dipuji bila sanggup berkorban dalam diam, tapi bila keinginan sendiri hilang terus, jiwa jadi kosong.',
+            hookEn: 'Being a woman who puts every single desire aside for family looks noble from the outside — until you realize you forgot what you even want.',
+            hookMg: 'Sedihnya jadi perempuan bila semua keinginan sendiri kena letak tepi demi keluarga — dari luar nampak mulia, tapi dalam hati makin hilang diri sendiri.',
+            shortEn: 'You can love your family deeply and still grieve the parts of yourself you keep postponing.',
+            shortMg: 'Kau boleh sayang keluarga sepenuh hati, dan dalam masa sama rasa sedih dengan impian sendiri yang asyik kena tangguh.',
+            mediumEn: 'Nobody talks about the quiet ache of always being the one who adjusts.\n\nYour wants get pushed to “next month,” “when the kids are older,” or “when things settle down.”\n\nLoving your family shouldn’t require erasing yourself completely.',
+            mediumMg: 'Ramai tak cerita rasa sebak bila kita sentiasa jadi orang yang mengalah.\n\nKeinginan sendiri asyik ditolak ke “bulan depan,” “tunggu anak besar sikit,” atau “tunggu semua stabil dulu.”\n\nSayang keluarga tak sepatutnya bermaksud kita kena padam terus diri sendiri.',
+            longEn: 'There is a quiet sadness many women carry without ever saying it out loud:\n\nEvery time a choice comes up, your own desires are the first thing placed on the shelf for the sake of family.\n\nAt first it feels small — skipping something you wanted, postponing a dream, shrinking your needs. Over years, you wake up realizing everyone else is taken care of while you’re running on empty.\n\nHonoring even one small desire of your own isn’t selfish. It’s how you stay alive inside.',
+            longMg: 'Ada satu rasa sedih yang ramai perempuan simpan dalam diam tanpa pernah luah:\n\nSetiap kali kena buat pilihan, keinginan sendiri selalu jadi benda pertama yang diletak tepi demi keluarga.\n\nMula-mula nampak kecil — tangguh benda yang kita nak, pendam impian sendiri, kecilkan keperluan diri. Lama-lama kita sedar semua orang terjaga, tapi diri sendiri makin kosong.\n\nBagi ruang pada satu keinginan sendiri bukan bermaksud tak sayang keluarga — tapi cara kita pastikan diri sendiri masih bernyawa.',
+            whyEn: 'Speaks directly to the quiet grief of female self-postponement without preaching.',
+            whyMg: 'Menyentuh terus rasa sebak perempuan yang asyik letak keinginan sendiri ke tepi tanpa nada menggurui.',
+            visualEn: 'Soft afternoon sunlight through sheer curtains while sitting quietly for a minute.',
+            visualMg: 'Cahaya petang masuk celah langsir rumah waktu duduk diam sekejap.'
+          }
+        ];
+      }
+
+      if (scenario === 'DIGITAL_PRODUCTS_LEVERAGE') {
+        return [
+          {
+            category: 'The Business Reality',
+            collection: 'Digital Business',
+            momentEn: 'Going from struggling mid-month waiting for salary to 3-4 figure daily income and extra 5 figures monthly with digital products, without disrupting a day job or neglecting kids.',
+            momentMg: 'Dari sesak tengah bulan tunggu gaji bertukar ke daily income 3-4 angka dan extra 5 angka sebulan dengan digital products tanpa ganggu kerja hakiki atau abaikan anak.',
+            whatItMeansEn: 'Digital products separate income from physical hours, letting a working mother earn without sacrificing her job or children.',
+            whatItMeansMg: 'Digital products pisahkan pendapatan daripada jam kerja fizikal, jadi mak yang bekerja boleh jana hasil tanpa korbankan kerja hakiki atau masa dengan anak.',
+            hookEn: 'The real magic of digital products isn’t just 5-figure months — it’s earning daily without stealing time from your kids or your day job.',
+            hookMg: 'Magik sebenar digital products bukan sekadar extra 5 angka sebulan — tapi boleh dapat daily income tanpa ganggu kerja hakiki dan tanpa abaikan anak.',
+            shortEn: 'From waiting for payday mid-month to 3–4 figure days.\nDigital products let your work sell even while you’re at your day job or putting your kids to sleep.',
+            shortMg: 'Dari sesak tengah bulan tunggu gaji ke daily income 3–4 angka.\nDigital products jalan walaupun kau tengah kerja hakiki atau tidurkan anak.',
+            mediumEn: 'When you have a full-time job and kids, you don’t have extra hours to pack parcels or answer inquiries all day.\n\nThat’s why digital products change everything. You build an asset once, and it brings in 3–4 figures a day while you’re still present for your family.',
+            mediumMg: 'Bila ada kerja hakiki dan anak-anak, kau memang tak ada masa lebih nak bungkus parcel atau melayan mesej sepanjang hari.\n\nSebab tu digital products ubah segalanya. Kau bina aset sekali, dan dia boleh bawa masuk 3–4 angka sehari sambil kau tetap ada untuk keluarga.',
+            longEn: 'Anyone who has ever felt that mid-month squeeze waiting for salary knows how heavy financial stress feels.\n\nWhat makes digital products life-changing for a working mother isn’t hype — it’s leverage. Reaching 3–4 figure days and an extra 5 figures a month without quitting your day job or neglecting your children proves you don’t need more hours in the day. You just need an asset that works when you can’t.',
+            longMg: 'Sesiapa yang pernah rasa sesak tengah bulan tunggu gaji tahu betapa beratnya tekanan tu.\n\nApa yang buat digital products betul-betul ubah hidup seorang mak yang bekerja bukan sekadar angka — tapi leverage. Boleh capai daily income 3–4 angka dan extra 5 angka sebulan tanpa ganggu kerja hakiki dan tanpa abaikan anak buktikan kita tak perlukan 48 jam sehari. Kita cuma perlukan aset yang bekerja waktu kita sibuk dengan keluarga.',
+            whyEn: 'Highlights the exact lifestyle leverage of digital products for working mothers.',
+            whyMg: 'Menonjolkan kelebihan sebenar digital products untuk mak yang ada kerja hakiki dan anak.',
+            visualEn: 'Phone notification screen resting beside a child’s storybook and laptop.',
+            visualMg: 'Skrin telefon di sebelah buku cerita anak dan laptop.'
+          }
+        ];
+      }
+
+      // General / Custom Observation Blueprints (Directly rooted in user's exact words without robotic repetition)
+      const shortCore = cleanInput.length > 110 ? cleanInput.slice(0, 107).trim() + '...' : cleanInput;
+      return [
+        {
+          category: 'The Human Observation',
+          collection: 'Human Behaviour',
+          momentEn: `Noticing the unspoken truth inside: "${shortCore}"`,
+          momentMg: `Perasan hakikat sebenar di sebalik fikiran ni: "${shortCore}"`,
+          whatItMeansEn: 'What we feel quietly in everyday life is often the exact perspective thousands of others are afraid to say first.',
+          whatItMeansMg: 'Apa yang kita rasa dalam diam hari-hari selalunya ialah sudut pandang jujur yang ramai orang lain takut nak cakap dulu.',
+          hookEn: `Most people brush past thoughts like "${shortCore}" — yet that exact tension is where the real truth sits.`,
+          hookMg: `Ramai orang cepat-cepat tolak tepi fikiran macam "${shortCore}" — padahal kat situlah hakikat sebenar yang orang tak berani cakap.`,
+          shortEn: `${cleanInput}\n\nFunny how once you say it plainly, everyone realizes they’ve been feeling the exact same thing.`,
+          shortMg: `${cleanInput}\n\nPelik kan, bila kita cakap benda ni terus terang, baru ramai sedar mereka pun tengah rasa benda yang sama.`,
+          mediumEn: `Sometimes an honest thought hits harder than any polished advice:\n\n${cleanInput}\n\nWe spend so much energy pretending everything is fine that hearing someone name the real situation feels like instant relief.`,
+          mediumMg: `Kadang-kadang satu luahan yang jujur lagi kena berbanding nasihat panjang lebar:\n\n${cleanInput}\n\nKita terlalu penat berlakon semuanya okey sampai bila ada orang berani sebut realiti sebenar, terus rasa lega sebab tak rasa sorang-sorang.`,
+          longEn: `There’s a reason a raw observation like this stays in your head:\n\n${cleanInput}\n\nIn everyday life, people rarely struggle because they lack information — they struggle because nobody talks honestly about the emotional weight behind their choices.\n\nWhen you look closer at what’s really happening here, you stop blaming yourself and start seeing the pattern clearly.`,
+          longMg: `Ada sebab kenapa fikiran macam ni melekat dalam kepala:\n\n${cleanInput}\n\nDalam hidup sebenar, kita jarang tersekat sebab tak cukup info — tapi sebab tak ramai yang jujur cakap pasal realiti dan beban sebenar di sebalik setiap keputusan.\n\nBila kita tengok balik situasi ni dengan mata yang lebih jujur, baru kita nampak punca sebenar dan berhenti salahkan diri sendiri.`,
+          whyEn: 'Keeps the user’s exact observation intact while reframing it into a relatable human truth.',
+          whyMg: 'Mengekalkan maksud asal ayat pengguna tanpa menukar topik ke cerita lain.',
+          visualEn: 'Calm handheld POV of morning light over a notebook and coffee cup.',
+          visualMg: 'Rakaman tenang cahaya pagi atas buku nota dan cawan kopi.'
+        },
+        {
+          category: 'The Unexpected Reframe',
+          collection: 'Random Thoughts',
+          momentEn: `Looking at "${shortCore}" from the opposite angle.`,
+          momentMg: `Melihat situasi "${shortCore}" dari sudut pandang yang berbeza.`,
+          whatItMeansEn: 'Discomfort in ordinary moments is rarely a dead end — it is usually a signal pointing to what needs to change.',
+          whatItMeansMg: 'Rasa tak selesa dalam moment biasa bukan jalan mati — tapi petanda jelas bahagian mana dalam hidup yang perlu diubah.',
+          hookEn: `What if "${shortCore}" isn’t just a passing frustration — what if it’s the wake-up call you needed?`,
+          hookMg: `Macam mana kalau "${shortCore}" bukan sekadar rasa geram sekejap — tapi isyarat jelas yang kau memang dah sedia nak ubah keadaan?`,
+          shortEn: `When a thought keeps returning, stop ignoring it.\nIt’s showing you where your standards have outgrown your current reality.`,
+          shortMg: `Bila satu fikiran asyik berulang dalam kepala, jangan buat tak nampak.\nDia tengah tunjuk bahagian mana yang dah tak sesuai dengan hidup kau sekarang.`,
+          mediumEn: `Look closely at this:\n\n${cleanInput}\n\nMost people treat that feeling like something to complain about and forget. But if you pause and ask what it’s trying to tell you, it becomes the clearest starting point for a better decision.`,
+          mediumMg: `Cuba tengok balik benda ni:\n\n${cleanInput}\n\nKebanyakan orang layan rasa tu macam keluhan biasa lepas tu biar berlalu. Tapi kalau kita berhenti kejap dan tanya apa sebenarnya mesej kat sebalik situasi ni, ia terus jadi titik mula untuk keputusan yang lebih bijak.`,
+          longEn: `We often ignore our sharpest observations because they don’t sound neat or polite.\n\nTake this thought:\n${cleanInput}\n\nInstead of brushing it aside, treat it like data. Every frustration or quiet realization is pointing directly at a gap between how things are and how they could be if you chose differently.`,
+          longMg: `Kita selalu abaikan pemerhatian paling tajam sebab bunyinya tak manis atau terlalu terus terang.\n\nTengok balik ayat ni:\n${cleanInput}\n\nDaripada sapu ke tepi, anggap ia sebagai petunjuk. Setiap rasa tak puas hati atau kesedaran senyap sebenarnya tengah tunjuk jurang antara keadaan sekarang dengan hidup yang kau boleh bina kalau berani ubah langkah.`,
+          whyEn: 'Turns the exact input into an actionable perspective shift without inventing unrelated stories.',
+          whyMg: 'Menukar input asal menjadi sudut pandang baharu tanpa reka cerita yang lari tajuk.',
+          visualEn: 'Quiet walk outdoors at golden hour with subtle ambient movement.',
+          visualMg: 'Rakaman berjalan santai waktu petang dengan cahaya matahari lembut.'
+        }
+      ];
+    }
+
+    function generateLocalPerspectives({ rawText, mode = 'MODE_A', count = 5, format = 'Surprise Me', collisionB = '' }) {
+      const cleanInput = (rawText || '').replace(/\s+/g, ' ').trim() ||
+        'Kenapa ek ramai sangat nak duit tapi taknak keluar modal, taknak promote. Dah tu macam mana?';
+
+      const scenario = detectUserScenario(cleanInput);
+      const blueprints = buildScenarioBlueprints(scenario, cleanInput);
+      const secondaryBlueprints = buildScenarioBlueprints('CUSTOM_OBSERVATION', cleanInput);
+      const combinedPool = [...blueprints, ...secondaryBlueprints];
+
+      const usedHooks = new Set(state.generationHistory.map(h => h.hook));
+      const results = [];
+
+      for (let i = 0; i < count; i++) {
+        const bp = combinedPool[i % combinedPool.length];
+        const category = i === 0 ? bp.category : PERSPECTIVE_CATEGORIES[(i * 3 + cleanInput.length) % PERSPECTIVE_CATEGORIES.length];
+        const chosenFormat = format === 'Surprise Me'
+          ? CONTENT_FORMATS[1 + ((i + cleanInput.length) % (CONTENT_FORMATS.length - 1))]
+          : format;
+
+        let hookEn = bp.hookEn;
+        let hookMg = bp.hookMg;
+
+        if (i >= blueprints.length) {
+          hookEn = `Angle #${i + 1}: ${bp.hookEn}`;
+          hookMg = `Sudut #${i + 1}: ${bp.hookMg}`;
+        }
+
+        const collisionNoteEn = (mode === 'MODE_G' && collisionB)
+          ? `\n\nNow collide that with "${collisionB.trim()}" — suddenly the exact same human pattern shows up in two totally different places.`
+          : '';
+        const collisionNoteMg = (mode === 'MODE_G' && collisionB)
+          ? `\n\nSekarang gabungkan pula dengan "${collisionB.trim()}" — terus nampak pattern perangai manusia yang sama muncul dalam dua situasi berbeza.`
+          : '';
+
+        if (!usedHooks.has(hookMg)) {
+          usedHooks.add(hookMg);
+        }
+
+        results.push({
+          id: generateId('idea'),
+          createdAt: Date.now() + i,
+          mode,
+          category,
+          format: chosenFormat,
+          collection: bp.collection || 'Content Ideas',
+          favourite: false,
+          originalMoment: cleanInput,
+          momentEn: bp.momentEn,
+          momentMg: bp.momentMg,
+          hiddenMeaning: bp.whatItMeansEn,
+          humanExperience: bp.whatItMeansEn,
+          whyInteresting: state.language === 'MANGLISH' ? bp.whyMg : bp.whyEn,
+          visualIdea: state.language === 'MANGLISH' ? bp.visualMg : bp.visualEn,
+          en: {
+            hook: hookEn,
+            hiddenMeaning: bp.whatItMeansEn,
+            short: bp.shortEn,
+            medium: bp.mediumEn + collisionNoteEn,
+            long: bp.longEn + collisionNoteEn
+          },
+          manglish: {
+            hook: hookMg,
+            hiddenMeaning: bp.whatItMeansMg,
+            short: bp.shortMg,
+            medium: bp.mediumMg + collisionNoteMg,
+            long: bp.longMg + collisionNoteMg
+          }
+        });
+      }
+
+      results.forEach(item => {
+        state.generationHistory.unshift({
+          hook: item.manglish.hook,
+          category: item.category,
+          timestamp: Date.now()
+        });
+      });
+      state.generationHistory = state.generationHistory.slice(0, 60);
+
+      return results;
+    }
+
+    // ============================================================================
+    // 6. OPTIONAL GEMINI API LAYER (USER-SUPPLIED KEY + MODEL SELECTION)
+    // ============================================================================
+    async function generateViaGeminiAPI({ rawText, mode, count, format, collisionB }) {
+      const apiKey = (state.apiConfig.apiKey || '').trim();
+      const modelId = getActiveGeminiModel();
+      if (!apiKey) throw new Error('NO_KEY');
+
+      const modeObj = GENERATION_MODES.find(m => m.id === mode) || GENERATION_MODES[0];
+      const systemInstruction = `You are Perspective Studio — a sharp, deeply human creative thinking partner for digital entrepreneurs, working mothers, and everyday observers in Malaysia.
+Philosophy:
+- "I'd share my perspective, not my day."
+- "Grow on your perspective, never on one niche or one topic."
+- Never sound like a generic AI, corporate marketer, or motivational guru.
+- Never use emojis anywhere.
+- Always stay 100% faithful to the user's actual situation and emotional truth. Do NOT invent unrelated stories.
+- Provide BOTH natural conversational English AND natural Malaysian conversational Manglish (casual Malay-English mix using aku, kau, weh, haa, honestly, sometimes, actually, macam, kan, tak, benda ni, rasa macam, sebab, tapi — never textbook Bahasa Melayu or forced slang).`;
+
+      const userPrompt = `Analyze this user input and generate ${count} distinct, non-repetitive perspectives using mode "${modeObj.name}" (${modeObj.desc}).
+Preferred format: ${format}.
+User Input: "${rawText}"
+${collisionB ? `Second Thought for Idea Collision: "${collisionB}"` : ''}
+
+Return a valid JSON array of ${count} objects with exact keys:
+- category (string)
+- format (string)
+- collection (string)
+- momentEn (string: concise description of The Moment)
+- momentMg (string: concise description of The Moment in Manglish)
+- hiddenMeaningEn (string: What It Means in English)
+- hiddenMeaningMg (string: What It Means in Manglish)
+- whyInteresting (string)
+- visualIdea (string)
+- en (object with hook, short, medium, long)
+- manglish (object with hook, short, medium, long)`;
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.9
+          }
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Gemini HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      const rawJsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawJsonText) throw new Error('Empty Gemini response');
+
+      const parsed = JSON.parse(rawJsonText);
+      if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('Invalid JSON array');
+
+      return parsed.map((item, idx) => ({
+        id: generateId('gemini'),
+        createdAt: Date.now() + idx,
+        mode,
+        category: item.category || PERSPECTIVE_CATEGORIES[idx % PERSPECTIVE_CATEGORIES.length],
+        format: item.format || (format === 'Surprise Me' ? 'Observation post' : format),
+        collection: item.collection || 'Content Ideas',
+        favourite: false,
+        originalMoment: rawText,
+        momentEn: item.momentEn || rawText,
+        momentMg: item.momentMg || rawText,
+        hiddenMeaning: item.hiddenMeaningEn || '',
+        humanExperience: item.hiddenMeaningEn || '',
+        whyInteresting: item.whyInteresting || 'Sharp perspective grounded in real life.',
+        visualIdea: item.visualIdea || 'Quiet handheld b-roll of everyday life.',
+        en: {
+          hook: item.en?.hook || '',
+          hiddenMeaning: item.hiddenMeaningEn || '',
+          short: item.en?.short || '',
+          medium: item.en?.medium || '',
+          long: item.en?.long || ''
+        },
+        manglish: {
+          hook: item.manglish?.hook || '',
+          hiddenMeaning: item.hiddenMeaningMg || '',
+          short: item.manglish?.short || '',
+          medium: item.manglish?.medium || '',
+          long: item.manglish?.long || ''
+        }
+      }));
+    }
+
+    // ============================================================================
+    // 7. GENERATION PIPELINE, REMIX ENGINE & VOICEOVER GENERATOR
+    // ============================================================================
+    async function runGenerationPipeline({ jumpToStudio = true } = {}) {
+      syncActiveTextInputs();
+      const rawText = (state.rawInput || '').trim();
+      if (!rawText) {
+        showToast('Write a thought first', 'Dump any moment, frustration, or observation first.', 'berry');
+        return;
+      }
+
+      showLoadingOverlay();
+      try {
+        let generated = null;
+        if (isLiveGeminiReady()) {
+          try {
+            generated = await generateViaGeminiAPI({
+              rawText,
+              mode: state.selectedMode,
+              count: state.ideaCount,
+              format: state.selectedFormat,
+              collisionB: state.collisionInputB
+            });
+          } catch (apiErr) {
+            console.warn('Falling back to local engine:', apiErr);
+            showToast('Gemini API Notice', 'Could not reach live model; used Offline Studio Engine.', 'gold');
+          }
+        }
+
+        if (!generated) {
+          await new Promise(r => setTimeout(r, 650));
+          generated = generateLocalPerspectives({
+            rawText,
+            mode: state.selectedMode,
+            count: state.ideaCount,
+            format: state.selectedFormat,
+            collisionB: state.collisionInputB
+          });
+        }
+
+        state.currentBatch = generated;
+        state.selectedIdeaId = generated[0]?.id || null;
+        if (jumpToStudio) state.activeTab = 'studio';
+        persistState();
+      } finally {
+        hideLoadingOverlay();
+        renderApp();
+      }
+    }
+
+    function handleQuickCategory(label) {
+      const found = QUICK_CATEGORIES.find(c => c.label === label);
+      if (!found) return;
+      state.rawInput = found.prompt;
+      renderApp();
+    }
+
+    function handleSurpriseMe() {
+      const randomCat = QUICK_CATEGORIES[Math.floor(Math.random() * QUICK_CATEGORIES.length)];
+      state.rawInput = randomCat.prompt;
+      runGenerationPipeline({ jumpToStudio: true });
+    }
+
+    function handleFilesAdded(fileList) {
+      if (!fileList || !fileList.length) return;
+      const files = Array.from(fileList);
+      files.forEach(file => {
+        state.uploadedFiles.push({ name: file.name, type: file.type, size: file.size });
+        if (file.type.startsWith('text/') || file.name.endsWith('.md') || file.name.endsWith('.txt')) {
+          const reader = new FileReader();
+          reader.onload = e => {
+            const snippet = String(e.target?.result || '').slice(0, 600).trim();
+            if (snippet) {
+              state.rawInput = state.rawInput ? `${state.rawInput}\n\n${snippet}` : snippet;
+              renderApp();
+            }
+          };
+          reader.readAsText(file);
+        }
+      });
+      showToast('Files Attached', `${files.length} file(s) ready in Brain Dump.`, 'emerald');
+      renderApp();
+    }
+
+    function findIdeaById(id) {
+      return state.currentBatch.find(i => i.id === id) || state.vaultIdeas.find(i => i.id === id) || null;
+    }
+
+    function selectIdea(id) {
+      state.selectedIdeaId = id;
+      renderApp();
+    }
+
+    function toggleFavouriteIdea(id) {
+      const idea = findIdeaById(id);
+      if (!idea) return;
+      idea.favourite = !idea.favourite;
+      if (idea.favourite && !state.vaultIdeas.some(v => v.id === idea.id)) {
+        state.vaultIdeas.unshift({ ...idea });
+      }
+      persistState();
+      renderApp();
+      showToast(idea.favourite ? 'Pinned to Favourites' : 'Removed from Favourites', '', 'pink');
+    }
+
+    function saveIdeaToVault(id) {
+      const idea = findIdeaById(id);
+      if (!idea) return;
+      if (!state.vaultIdeas.some(v => v.id === idea.id)) {
+        state.vaultIdeas.unshift({ ...idea });
+        persistState();
+        renderApp();
+        showToast('Saved to Idea Vault', `Collection: ${idea.collection}`, 'emerald');
+      } else {
+        showToast('Already in Vault', 'This perspective is already saved.', 'sky');
+      }
+    }
+
+    function deleteVaultIdea(id) {
+      state.vaultIdeas = state.vaultIdeas.filter(i => i.id !== id);
+      if (state.selectedIdeaId === id) state.selectedIdeaId = null;
+      persistState();
+      renderApp();
+      showToast('Deleted from Vault', '', 'berry');
+    }
+
+    function exploreDeeperRabbitHole(id) {
+      const idea = findIdeaById(id);
+      if (!idea) return;
+      state.rawInput = idea.originalMoment || idea.en?.medium || '';
+      state.selectedMode = 'MODE_H';
+      runGenerationPipeline({ jumpToStudio: true });
+    }
+
+    function sendIdeaToVoiceover(id) {
+      const idea = findIdeaById(id);
+      if (!idea) return;
+      state.voTopic = idea.originalMoment || (state.language === 'MANGLISH' ? idea.manglish.hook : idea.en.hook);
+      state.activeTab = 'voiceover';
+      handleGenerateVoiceover();
+    }
+
+    function openRemixModal(id) {
+      const idea = findIdeaById(id);
+      if (!idea) return;
+      const modal = document.getElementById('remix-modal');
+      const iconSlot = document.getElementById('modal-icon-slot');
+      const titleEl = document.getElementById('modal-title');
+      const bodyEl = document.getElementById('modal-body');
+
+      iconSlot.innerHTML = SVG.icon('remix', 'w-6 h-6');
+      titleEl.textContent = `Remix: ${idea.category}`;
+
+      const langKey = state.language === 'MANGLISH' ? 'manglish' : 'en';
+      bodyEl.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-[#F8ECD0] text-xs sm:text-sm text-[#24332C] font-medium">
+          <div class="text-[11px] font-bold uppercase text-[#FF69B4] mb-1">Current Angle (${state.language})</div>
+          <p class="leading-relaxed">${escapeHtml(idea[langKey]?.medium || '')}</p>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#24332C]/75 mb-2">Tap a Direction to Shift the Perspective:</div>
+          <div class="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto p-1">
+            ${REMIX_MODIFIERS.map(mod => `
+              <button
+                onclick="applyRemixModifier('${idea.id}', '${escapeHtml(mod)}')"
+                class="candy-pill px-3 py-1.5 text-xs font-bold bg-white text-[#24332C] hover:bg-[#FF69B4] hover:text-white"
+              >
+                ${escapeHtml(mod)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div id="remix-preview-slot"></div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function applyRemixModifier(id, modifier) {
+      const idea = findIdeaById(id);
+      if (!idea) return;
+
+      const modLower = modifier.toLowerCase();
+      const baseEn = idea.en.medium;
+      const baseMg = idea.manglish.medium;
+
+      let shiftEn = `Shifted (${modifier}): Look at what happens when you strip away the polite filter.\n\n${baseEn}\n\nOnce you see it from this angle, you stop explaining yourself to people who aren't living your reality.`;
+      let shiftMg = `Angle Baru (${modifier}): Cuba buang tapisan sopan tu kejap.\n\n${baseMg}\n\nBila kau dah nampak dari sudut ni, kau automatik berhenti jelaskan diri kat orang yang tak duduk dalam kasut kau.`;
+
+      if (modLower.includes('uncomfortable') || modLower.includes('provocative')) {
+        shiftEn = `The uncomfortable part nobody wants to say out loud:\n\n${baseEn}\n\nMost people stay stuck simply because admitting this would force them to change.`;
+        shiftMg = `Bahagian paling pedih yang ramai tak nak mengaku:\n\n${baseMg}\n\nRamai terus tersekat sebab kalau mereka mengaku benda ni, mereka terpaksa ubah cara hidup sekarang.`;
+      } else if (modLower.includes('working-mom') || modLower.includes('relatable')) {
+        shiftEn = `When you’re juggling real family responsibilities at the same time:\n\n${baseEn}\n\nYou don’t have spare hours for fluff — every ounce of energy has to count.`;
+        shiftMg = `Bila kau tengah pikul tanggungjawab keluarga dalam masa yang sama:\n\n${baseMg}\n\nKau memang tak ada masa extra nak layan benda mengarut — setiap tenaga yang keluar kena berbaloi.`;
+      } else if (modLower.includes('funny') || modLower.includes('sarcastic')) {
+        shiftEn = `Funny how we overcomplicate this:\n\n${baseEn}\n\nWe really expect a 5-star outcome from a 0-effort Tuesday.`;
+        shiftMg = `Lawak kan bila kita sendiri rumitkan benda mudah:\n\n${baseMg}\n\nKita nak hasil lima bintang tapi usaha hari Selasa pun masih berkira-kira.`;
+      }
+
+      idea.en.medium = shiftEn;
+      idea.manglish.medium = shiftMg;
+      idea.en.hook = `${modifier}: ${idea.en.hook}`;
+      idea.manglish.hook = `${modifier}: ${idea.manglish.hook}`;
+
+      persistState();
+      renderApp();
+
+      const slot = document.getElementById('remix-preview-slot');
+      const activeText = state.language === 'MANGLISH' ? shiftMg : shiftEn;
+      if (slot) {
+        slot.innerHTML = `
+          <div class="p-4 rounded-2xl bg-[#87CEEB]/35 space-y-2.5 mt-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#25AD81]">Updated With "${escapeHtml(modifier)}"</span>
+              <button onclick="copyToClipboardSafe(\`${escapeHtml(activeText).replace(/`/g, '\\`')}\`)" class="candy-pill px-3 py-1 bg-[#FFD700] text-[#24332C] text-xs font-bold">Copy</button>
+            </div>
+            <p class="text-xs sm:text-sm text-[#24332C] whitespace-pre-line font-medium">${escapeHtml(activeText)}</p>
+          </div>
+        `;
+      }
+      showToast('Perspective Remixed', modifier, 'lavender');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('remix-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function handleSaveDiaryEntry() {
+      if (!state.diaryMoment.trim()) {
+        showToast('Add The Moment', 'Write what happened first before saving.', 'berry');
+        return;
+      }
+      const entry = {
+        id: generateId('diary'),
+        createdAt: Date.now(),
+        anonymised: state.diaryAnonymise,
+        moment: state.diaryMoment.trim(),
+        thought: state.diaryThought.trim() || 'Noticed a quiet contradiction in how we usually react.',
+        observation: state.diaryObservation.trim() || 'Everyday routines reveal more than big announcements.',
+        perspective: state.diaryPerspective.trim() || 'Ordinary moments carry universal human truths.'
+      };
+      state.diaryEntries.unshift(entry);
+      state.diaryMoment = '';
+      state.diaryThought = '';
+      state.diaryObservation = '';
+      state.diaryPerspective = '';
+      persistState();
+      renderApp();
+      showToast('Saved to Content Diary', 'Moment recorded safely.', 'emerald');
+    }
+
+    function generateFromDiaryEntry(id) {
+      const entry = state.diaryEntries.find(e => e.id === id);
+      if (!entry) return;
+      state.rawInput = `${entry.moment} — ${entry.perspective}`;
+      state.selectedMode = 'MODE_F';
+      runGenerationPipeline({ jumpToStudio: true });
+    }
+
+    function handleGenerateVoiceover() {
+      syncActiveTextInputs();
+      const topic = (state.voTopic || state.rawInput || '').trim() ||
+        'Kenapa ek ramai sangat nak duit tapi taknak keluar modal, taknak promote. Dah tu macam mana?';
+
+      const scenario = detectUserScenario(topic);
+      const bp = buildScenarioBlueprints(scenario, topic)[0];
+
+      const voObj = {
+        id: generateId('vo'),
+        createdAt: Date.now(),
+        duration: state.voDuration,
+        paceGuide: state.voDuration === '15 seconds' ? 'Punchy 35 words' : state.voDuration === '30 seconds' ? 'Conversational 70 words' : 'Reflective 120+ words',
+        en: {
+          videoConcept: bp.visualEn,
+          hook: bp.hookEn,
+          voiceover: `${bp.hookEn}\n\n${bp.mediumEn}`,
+          visualDirection: `• 0:00–0:04: Wide natural-light shot of your hands or workspace (no talking to lens).\n• 0:04–0:22: Cut to subtle movement — pouring coffee, closing a laptop, or walking.\n• 0:22–End: Hold steady on a calm frame as the final line lands.`,
+          ending: bp.whatItMeansEn
+        },
+        manglish: {
+          videoConcept: bp.visualMg,
+          hook: bp.hookMg,
+          voiceover: `${bp.hookMg}\n\n${bp.mediumMg}`,
+          visualDirection: `• 0:00–0:04: Shot cahaya semula jadi tangan atau meja kerja (tak perlu pandang kamera).\n• 0:04–0:22: Tukar ke pergerakan ringkas — tuang kopi, tutup laptop, atau berjalan.\n• 0:22–Tamat: Kekalkan frame tenang masa ayat penutup masuk.`,
+          ending: bp.whatItMeansMg
+        }
+      };
+
+      state.currentVoiceover = voObj;
+      state.voiceovers.unshift(voObj);
+      persistState();
+      renderApp();
+      showToast('Voiceover Script Ready', `${state.voDuration} script generated.`, 'pink');
+    }
+
+    function copyActiveVoiceover() {
+      const vo = state.currentVoiceover || state.voiceovers[0];
+      if (!vo) return;
+      const langData = state.language === 'MANGLISH' ? vo.manglish : vo.en;
+      const fullText = `HOOK: ${langData.hook}\n\nVOICEOVER:\n${langData.voiceover}\n\nENDING: ${langData.ending}`;
+      copyToClipboardSafe(fullText);
+    }
+
+    function handleAddCustomCollection() {
+      const inp = document.getElementById('new-collection-input');
+      const name = (inp?.value || '').trim();
+      if (!name) return;
+      if (!state.collections.includes(name)) {
+        state.collections.push(name);
+        persistState();
+        renderApp();
+        showToast('Collection Added', name, 'emerald');
+      }
+    }
+
+    function selectCollectionByIndex(idx) {
+      const col = state.collections[idx];
+      if (!col) return;
+      state.vaultCollectionFilter = col;
+      state.activeTab = 'vault';
+      renderApp();
+    }
+
+    function exportVaultAsMarkdown() {
+      const items = state.vaultIdeas.length > 0 ? state.vaultIdeas : state.currentBatch;
+      const langKey = state.language === 'MANGLISH' ? 'manglish' : 'en';
+      const md = items.map((item, idx) =>
+        `## ${idx + 1}. ${item.category} (${item.format})\n**Hook:** ${item[langKey]?.hook}\n\n${item[langKey]?.medium}\n\n**What It Means:** ${item[langKey]?.hiddenMeaning}\n---`
+      ).join('\n\n');
+
+      try {
+        const blob = new Blob([`# Perspective Studio Export\n\n${md}`], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `perspective-studio-${Date.now()}.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported Markdown', `${items.length} perspectives downloaded.`, 'emerald');
+      } catch (e) {
+        copyToClipboardSafe(md);
+      }
+    }
+
+    // ============================================================================
+    // 8. GEMINI API SETTINGS & LIVE MODEL FETCHER
+    // ============================================================================
+    function saveGeminiSettings() {
+      const keyInput = document.getElementById('gemini-api-key-input');
+      if (keyInput) {
+        state.apiConfig.apiKey = keyInput.value.trim();
+        if (state.apiConfig.apiKey) state.apiConfig.enabled = true;
+      }
+      persistState();
+      renderApp();
+      showToast(
+        'Settings Saved!',
+        isLiveGeminiReady() ? `Active Model: ${getActiveGeminiModel()}` : 'Running in Local Studio Engine mode.',
+        'emerald'
+      );
+    }
+
+    async function fetchAvailableGeminiModels() {
+      const keyInput = document.getElementById('gemini-api-key-input');
+      const apiKey = (keyInput ? keyInput.value : state.apiConfig.apiKey || '').trim();
+      if (!apiKey) {
+        showToast('API Key Required', 'Paste your Gemini API key first to fetch live models.', 'berry');
+        return;
+      }
+
+      state.apiConfig.apiKey = apiKey;
+      state.apiConfig.enabled = true;
+      state.isFetchingModels = true;
+      persistState();
+      renderApp();
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const models = (data.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map(m => ({
+            id: (m.name || '').replace(/^models\//, ''),
+            displayName: m.displayName || (m.name || '').replace(/^models\//, ''),
+            description: m.description || ''
+          }))
+          .filter(m => m.id);
+
+        state.fetchedModels = models;
+        showToast('Models Loaded!', `Found ${models.length} Gemini models on your API key.`, 'emerald');
+      } catch (err) {
+        console.warn('Fetch models failed:', err);
+        showToast('Could Not Fetch Models', 'Check your API key or internet connection.', 'berry');
+      } finally {
+        state.isFetchingModels = false;
+        renderApp();
+      }
+    }
+
+    function selectFetchedGeminiModel(modelId) {
+      state.apiConfig.model = 'CUSTOM';
+      state.apiConfig.customModel = modelId;
+      persistState();
+      renderApp();
+      showToast('Model Selected', `Using ${modelId}`, 'emerald');
+    }
+
+    // ============================================================================
+    // 9. UI HELPERS, TOASTS, LOADING OVERLAY & SHARED COMPONENTS
+    // ============================================================================
+    function setTab(tab) {
+      state.activeTab = tab;
+      state.mobileMenuOpen = false;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      state.language = lang;
+      persistState();
+      renderApp();
+      showToast(
+        lang === 'MANGLISH' ? 'Bahasa: Manglish' : 'Language: English',
+        lang === 'MANGLISH' ? 'Semua output kini dalam gaya santai Manglish.' : 'All generated perspectives now in conversational English.',
+        'emerald'
+      );
+    }
+
+    function copyToClipboardSafe(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to Clipboard', 'Ready to paste into your post or caption.', 'gold');
+      } catch (e) {
+        showToast('Copy Ready', 'Text selected for copying.', 'sky');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(title, subtitle = '', tone = 'pink') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const bgMap = {
+        pink: 'bg-[#FF69B4] text-white glow-pink',
+        emerald: 'bg-[#25AD81] text-white glow-emerald',
+        sky: 'bg-[#87CEEB] text-[#24332C] glow-sky',
+        lavender: 'bg-[#B19CD9] text-[#24332C] glow-lavender',
+        gold: 'bg-[#FFD700] text-[#24332C] glow-gold',
+        berry: 'bg-[#ED74A7] text-white glow-pink',
+        mist: 'bg-[#BFDBD8] text-[#24332C]'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-2xl px-4 py-3 shadow-xl transition-all duration-300 ${bgMap[tone] || bgMap.pink}`;
+      el.innerHTML = `
+        <div class="font-bold text-xs sm:text-sm">${escapeHtml(title)}</div>
+        ${subtitle ? `<div class="text-[11px] opacity-90 mt-0.5">${escapeHtml(subtitle)}</div>` : ''}
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 280);
+      }, 2800);
+    }
+
+    let loadingTimer = null;
+    function showLoadingOverlay() {
+      const overlay = document.getElementById('loading-overlay');
+      const svgHolder = document.getElementById('loading-svg-holder');
+      const msgEl = document.getElementById('loading-message');
+      const badgeEl = document.getElementById('loading-lang-badge');
+      const barEl = document.getElementById('loading-progress-bar');
+
+      if (!overlay) return;
+      svgHolder.innerHTML = SVG.loadingBloom();
+      const msgs = LOADING_MESSAGES[state.language] || LOADING_MESSAGES.MANGLISH;
+      let idx = 0;
+      msgEl.textContent = msgs[0];
+      badgeEl.textContent = state.language === 'MANGLISH' ? 'Manglish Perspective Engine' : 'English Perspective Engine';
+      barEl.style.width = '28%';
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+
+      clearInterval(loadingTimer);
+      loadingTimer = setInterval(() => {
+        idx = (idx + 1) % msgs.length;
+        msgEl.textContent = msgs[idx];
+        const currentW = parseInt(barEl.style.width, 10) || 30;
+        barEl.style.width = `${Math.min(92, currentW + 18)}%`;
+      }, 600);
+    }
+
+    function hideLoadingOverlay() {
+      clearInterval(loadingTimer);
+      const overlay = document.getElementById('loading-overlay');
+      if (overlay) {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
+    }
+
+    function renderLanguageSwitcher(compact = false) {
+      return `
+        <div class="inline-flex items-center p-1 rounded-full bg-white/95 shadow-[0_6px_18px_-4px_rgba(177,156,217,0.3)]" role="group" aria-label="Content Language">
+          <button
+            onclick="setLanguage('ENGLISH')"
+            class="${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3.5 py-1.5 text-xs'} rounded-full font-bold transition-all ${
+              state.language === 'ENGLISH'
+                ? 'bg-[#87CEEB] text-[#24332C] glow-sky'
+                : 'text-[#24332C]/70 hover:text-[#24332C]'
+            }"
+          >
+            English
+          </button>
+          <button
+            onclick="setLanguage('MANGLISH')"
+            class="${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3.5 py-1.5 text-xs'} rounded-full font-bold transition-all ${
+              state.language === 'MANGLISH'
+                ? 'bg-[#25AD81] text-white glow-emerald'
+                : 'text-[#24332C]/70 hover:text-[#24332C]'
+            }"
+          >
+            Manglish
+          </button>
+        </div>
+      `;
+    }
+
+    function renderLengthToggle() {
+      const lengths = [
+        { id: 'SHORT', label: 'Short' },
+        { id: 'MEDIUM', label: 'Medium' },
+        { id: 'LONG', label: 'Long' }
+      ];
+      return `
+        <div class="inline-flex items-center p-1 rounded-full bg-[#F8ECD0] shadow-inner">
+          ${lengths.map(l => `
+            <button
+              onclick="state.activeLength = '${l.id}'; renderApp();"
+              class="px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                state.activeLength === l.id
+                  ? 'bg-[#B19CD9] text-[#24332C] glow-lavender'
+                  : 'text-[#24332C]/70 hover:text-[#24332C]'
+              }"
+            >
+              ${l.label}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderIdeaCard(idea, options = { compact: false, allowDelete: false }) {
+      const isManglish = state.language === 'MANGLISH';
+      const langKey = isManglish ? 'manglish' : 'en';
+      const contentObj = idea[langKey] || idea.en || {};
+      const hookText = contentObj.hook || '';
+      const momentDisplay = isManglish ? (idea.momentMg || idea.originalMoment) : (idea.momentEn || idea.originalMoment);
+      const meaningDisplay = contentObj.hiddenMeaning || idea.hiddenMeaning;
+      const bodyText = state.activeLength === 'SHORT'
+        ? contentObj.short
+        : state.activeLength === 'LONG'
+          ? contentObj.long
+          : contentObj.medium;
+      const isSelected = state.selectedIdeaId === idea.id;
+
+      return `
+        <article
+          onclick="selectIdea('${idea.id}')"
+          class="candy-card candy-card-hover bg-white p-5 sm:p-6 transition-all cursor-pointer min-w-0 ${
+            isSelected ? 'ring-2 ring-[#FF69B4]' : ''
+          }"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#FF69B4] text-white glow-pink">
+                ${escapeHtml(idea.category)}
+              </span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#87CEEB] text-[#24332C] glow-sky">
+                ${escapeHtml(idea.format)}
+              </span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#FFD700] text-[#24332C] glow-gold">
+                ${escapeHtml(idea.collection)}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+              <button
+                onclick="toggleFavouriteIdea('${idea.id}')"
+                title="Favourite"
+                class="candy-pill w-9 h-9 flex items-center justify-center ${idea.favourite ? 'bg-[#FF69B4] glow-pink' : 'bg-[#FFFDF9]'}"
+              >
+                ${SVG.icon(idea.favourite ? 'heartFilled' : 'heart', 'w-4 h-4')}
+              </button>
+              <button
+                onclick="saveIdeaToVault('${idea.id}')"
+                title="Save to Vault"
+                class="candy-pill w-9 h-9 bg-[#FFFDF9] flex items-center justify-center"
+              >
+                ${SVG.icon('bookmark', 'w-4 h-4')}
+              </button>
+            </div>
+          </div>
+
+          <!-- THE MOMENT -> WHAT IT MEANS -->
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-[#F8ECD0]/85 mb-3.5 space-y-2 border border-white">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#ED74A7]">THE MOMENT</div>
+              <p class="text-xs sm:text-sm font-bold text-[#24332C] leading-snug mt-0.5 break-words">
+                ${escapeHtml(momentDisplay)}
+              </p>
+            </div>
+            <div class="pt-1.5 border-t border-[#24332C]/10">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#25AD81]">WHAT IT MEANS</div>
+              <p class="text-xs sm:text-sm font-medium text-[#24332C]/90 leading-snug mt-0.5 break-words">
+                ${escapeHtml(meaningDisplay)}
+              </p>
+            </div>
+          </div>
+
+          <!-- HOOK PEMBUKA -->
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-[#F5B5C9]/30 mb-3.5">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#FF69B4] mb-1">
+              ${isManglish ? 'HOOK PEMBUKA' : 'OPENING HOOK'}
+            </div>
+            <p class="text-sm sm:text-base font-bold text-[#24332C] leading-snug break-words">
+              “${escapeHtml(hookText)}”
+            </p>
+          </div>
+
+          <!-- BODY COPY -->
+          <div class="mb-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#24332C]/65">
+                ${state.activeLength} • ${state.language}
+              </span>
+              <div onclick="event.stopPropagation()">
+                ${renderLengthToggle()}
+              </div>
+            </div>
+            <div class="text-sm sm:text-base text-[#24332C] leading-relaxed whitespace-pre-line font-medium bg-[#FFFDF9] p-4 rounded-2xl shadow-[inset_0_1px_4px_rgba(177,156,217,0.12),0_4px_12px_-4px_rgba(36,51,44,0.04)] break-words">
+              ${escapeHtml(bodyText)}
+            </div>
+          </div>
+
+          ${!options.compact ? `
+            <div class="grid sm:grid-cols-2 gap-3 mb-3.5 text-xs">
+              <div class="p-3.5 rounded-2xl bg-[#B19CD9]/30 text-[#24332C] shadow-[0_8px_18px_-4px_rgba(177,156,217,0.3)]">
+                <div class="font-bold uppercase tracking-wider mb-1 text-[#24332C]">Human Experience</div>
+                <p class="leading-relaxed font-medium">${escapeHtml(idea.humanExperience || meaningDisplay)}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#FFD700]/30 text-[#24332C] shadow-[0_8px_18px_-4px_rgba(255,215,0,0.28)]">
+                <div class="font-bold uppercase tracking-wider mb-1 text-[#24332C]">Why This Angle Works</div>
+                <p class="leading-relaxed font-medium">${escapeHtml(idea.whyInteresting)}</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#87CEEB]/30 text-xs text-[#24332C] shadow-[0_6px_16px_-4px_rgba(135,206,235,0.3)] mb-4 flex items-start gap-2.5">
+              <span class="mt-0.5 shrink-0">${SVG.icon('lens', 'w-4 h-4')}</span>
+              <div class="min-w-0 break-words">
+                <span class="font-bold">Visual / B-Roll Concept:</span> ${escapeHtml(idea.visualIdea)}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#B19CD9]/20" onclick="event.stopPropagation()">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button
+                onclick="copyToClipboardSafe(\`${escapeHtml(bodyText).replace(/`/g, '\\`')}\`)"
+                class="candy-pill px-3.5 py-1.5 text-xs font-bold bg-[#FFD700] text-[#24332C] glow-gold inline-flex items-center gap-1.5"
+              >
+                ${SVG.icon('copy', 'w-3.5 h-3.5')}
+                <span>Copy</span>
+              </button>
+              <button
+                onclick="openRemixModal('${idea.id}')"
+                class="candy-pill px-3.5 py-1.5 text-xs font-bold bg-[#B19CD9] text-[#24332C] glow-lavender inline-flex items-center gap-1.5"
+              >
+                ${SVG.icon('remix', 'w-3.5 h-3.5')}
+                <span>Remix</span>
+              </button>
+              <button
+                onclick="exploreDeeperRabbitHole('${idea.id}')"
+                class="candy-pill px-3.5 py-1.5 text-xs font-bold bg-[#FF69B4] text-white glow-pink inline-flex items-center gap-1.5"
+              >
+                ${SVG.icon('layers', 'w-3.5 h-3.5')}
+                <span>Rabbit Hole</span>
+              </button>
+              <button
+                onclick="sendIdeaToVoiceover('${idea.id}')"
+                class="candy-pill px-3.5 py-1.5 text-xs font-bold bg-[#87CEEB] text-[#24332C] glow-sky inline-flex items-center gap-1.5"
+              >
+                ${SVG.icon('mic', 'w-3.5 h-3.5')}
+                <span>Voiceover</span>
+              </button>
+            </div>
+            ${options.allowDelete ? `
+              <button
+                onclick="deleteVaultIdea('${idea.id}')"
+                class="candy-pill px-3.5 py-1.5 text-xs font-bold bg-white text-[#FF69B4] inline-flex items-center gap-1"
+              >
+                ${SVG.icon('trash', 'w-3.5 h-3.5')}
+                <span>Delete</span>
+              </button>
+            ` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSidebar() {
+      const navItems = [
+        { id: 'home', label: 'Home', icon: 'home' },
+        { id: 'dump', label: 'Dump Your Brain', icon: 'dump' },
+        { id: 'studio', label: 'Perspective Studio', icon: 'clover', badge: state.currentBatch.length || null },
+        { id: 'diary', label: 'Content Diary', icon: 'diary', badge: state.diaryEntries.length || null },
+        { id: 'voiceover', label: 'Voiceover Studio', icon: 'mic' },
+        { id: 'vault', label: 'Idea Vault', icon: 'vault', badge: state.vaultIdeas.length || null },
+        { id: 'favourites', label: 'Favourites', icon: 'heart' },
+        { id: 'history', label: 'History', icon: 'history' },
+        { id: 'collections', label: 'Collections', icon: 'folder' },
+        { id: 'settings', label: 'Settings & Gemini API', icon: 'settings' }
+      ];
+
+      return `
+        <aside class="hidden lg:flex flex-col shrink-0 bg-[#FFFDF9] text-[#24332C] shadow-[10px_0_32px_-8px_rgba(177,156,217,0.22)] transition-all duration-200 ${
+          state.sidebarCollapsed ? 'w-20' : 'w-64'
+        }">
+          <div class="p-4 flex items-center justify-between border-b border-[#B19CD9]/20">
+            <button onclick="setTab('home')" class="flex items-center gap-2.5 text-left min-w-0">
+              <div class="shrink-0">${SVG.logo(38)}</div>
+              ${!state.sidebarCollapsed ? `
+                <div class="truncate">
+                  <div class="font-bold text-base tracking-tight text-[#24332C] leading-none">Perspective</div>
+                  <div class="text-xs font-bold text-[#FF69B4] mt-0.5">Creative Studio</div>
+                </div>
+              ` : ''}
+            </button>
+            <button
+              onclick="state.sidebarCollapsed = !state.sidebarCollapsed; renderApp();"
+              class="w-8 h-8 rounded-full bg-white shadow-[0_4px_12px_-2px_rgba(255,105,180,0.25)] hover:bg-[#FFD700] flex items-center justify-center transition-colors shrink-0"
+              title="Toggle Sidebar"
+            >
+              ${SVG.icon(state.sidebarCollapsed ? 'chevronRight' : 'chevronLeft', 'w-4 h-4')}
+            </button>
+          </div>
+
+          <nav class="flex-1 p-3 space-y-1.5 overflow-y-auto">
+            ${navItems.map(item => {
+              const active = state.activeTab === item.id;
+              return `
+                <button
+                  onclick="setTab('${item.id}')"
+                  class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl font-bold text-sm transition-all ${
+                    active
+                      ? 'bg-[#FF69B4] text-white glow-pink'
+                      : 'text-[#24332C]/85 hover:bg-[#F8ECD0]'
+                  }"
+                >
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="shrink-0">${SVG.icon(item.icon, 'w-5 h-5')}</span>
+                    ${!state.sidebarCollapsed ? `<span class="truncate">${item.label}</span>` : ''}
+                  </span>
+                  ${!state.sidebarCollapsed && item.badge ? `
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                      active ? 'bg-[#FFD700] text-[#24332C]' : 'bg-[#87CEEB] text-[#24332C]'
+                    }">
+                      ${item.badge}
+                    </span>
+                  ` : ''}
+                </button>
+              `;
+            }).join('')}
+          </nav>
+
+          ${!state.sidebarCollapsed ? `
+            <div class="p-4 m-3 rounded-3xl bg-[#F8ECD0] text-[#24332C] shadow-[0_12px_26px_-6px_rgba(255,105,180,0.24)]">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#FF69B4]">Studio Manifesto</div>
+              <p class="text-xs font-bold mt-1 leading-relaxed">
+                “I’d share my perspective, not my day.”
+              </p>
+            </div>
+          ` : ''}
+        </aside>
+      `;
+    }
+
+    function renderMobileDrawer() {
+      if (!state.mobileMenuOpen) return '';
+      const navItems = [
+        { id: 'home', label: 'Home', icon: 'home' },
+        { id: 'dump', label: 'Dump Your Brain', icon: 'dump' },
+        { id: 'studio', label: 'Perspective Studio', icon: 'clover' },
+        { id: 'diary', label: 'Content Diary', icon: 'diary' },
+        { id: 'voiceover', label: 'Voiceover Studio', icon: 'mic' },
+        { id: 'vault', label: 'Idea Vault', icon: 'vault' },
+        { id: 'favourites', label: 'Favourites', icon: 'heart' },
+        { id: 'history', label: 'History', icon: 'history' },
+        { id: 'collections', label: 'Collections', icon: 'folder' },
+        { id: 'settings', label: 'Settings & Gemini API', icon: 'settings' }
+      ];
+
+      return `
+        <div class="fixed inset-0 z-50 lg:hidden flex">
+          <div class="fixed inset-0 bg-[#24332C]/45 backdrop-blur-sm" onclick="state.mobileMenuOpen = false; renderApp();"></div>
+          <div class="relative w-72 max-w-[84vw] bg-[#FFFDF9] text-[#24332C] shadow-[16px_0_40px_-8px_rgba(255,105,180,0.32)] rounded-r-3xl h-full p-4 flex flex-col z-10 overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-[#B19CD9]/25">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${SVG.logo(34)}
+                <div class="min-w-0">
+                  <div class="font-bold text-[#24332C] leading-none truncate">Perspective Studio</div>
+                  <div class="text-[11px] text-[#FF69B4] font-bold mt-0.5">See Things Differently</div>
+                </div>
+              </div>
+              <button onclick="state.mobileMenuOpen = false; renderApp();" class="candy-pill w-9 h-9 bg-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#24332C" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <nav class="flex-1 py-4 space-y-1.5">
+              ${navItems.map(item => `
+                <button
+                  onclick="setTab('${item.id}')"
+                  class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl font-bold text-sm transition-all ${
+                    state.activeTab === item.id
+                      ? 'bg-[#FF69B4] text-white glow-pink'
+                      : 'text-[#24332C] hover:bg-[#F8ECD0]'
+                  }"
+                >
+                  ${SVG.icon(item.icon, 'w-5 h-5')}
+                  <span class="truncate">${item.label}</span>
+                </button>
+              `).join('')}
+            </nav>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRightContextualToolbar() {
+      const selected = state.selectedIdeaId ? findIdeaById(state.selectedIdeaId) : null;
+      if (!selected) return '';
+
+      const langKey = state.language === 'MANGLISH' ? 'manglish' : 'en';
+      const bodyText = selected[langKey]?.medium || '';
+      const meaningText = selected[langKey]?.hiddenMeaning || selected.hiddenMeaning;
+
+      return `
+        <aside class="hidden xl:flex flex-col w-64 shrink-0 bg-[#FFFDF9] p-4 space-y-4">
+          <div class="candy-card bg-[#B19CD9] text-[#24332C] glow-lavender p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFD700] text-[#24332C]">Selected Angle</span>
+              <button onclick="state.selectedIdeaId = null; renderApp();" class="text-xs text-[#24332C]/80 hover:text-[#24332C] font-bold">Clear</button>
+            </div>
+            <div class="font-bold text-sm leading-snug">${escapeHtml(selected.category)}</div>
+            <p class="text-xs opacity-90 mt-1 line-clamp-3">${escapeHtml(meaningText)}</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#24332C]/65 px-1">Contextual Studio Tools</div>
+            <button onclick="openRemixModal('${selected.id}')" class="candy-btn w-full py-2.5 px-4 bg-[#B19CD9] text-[#24332C] glow-lavender font-bold text-xs flex items-center gap-2.5">
+              ${SVG.icon('remix', 'w-4 h-4')}
+              <span>Remix Perspective</span>
+            </button>
+            <button onclick="copyToClipboardSafe(\`${escapeHtml(bodyText).replace(/`/g, '\\`')}\`)" class="candy-btn w-full py-2.5 px-4 bg-[#FFD700] text-[#24332C] glow-gold font-bold text-xs flex items-center gap-2.5">
+              ${SVG.icon('copy', 'w-4 h-4')}
+              <span>Copy Active Post</span>
+            </button>
+            <button onclick="saveIdeaToVault('${selected.id}')" class="candy-btn w-full py-2.5 px-4 bg-[#87CEEB] text-[#24332C] glow-sky font-bold text-xs flex items-center gap-2.5">
+              ${SVG.icon('bookmark', 'w-4 h-4')}
+              <span>Save to Vault</span>
+            </button>
+            <button onclick="toggleFavouriteIdea('${selected.id}')" class="candy-btn w-full py-2.5 px-4 bg-[#FF69B4] text-white glow-pink font-bold text-xs flex items-center gap-2.5">
+              ${SVG.icon('heart', 'w-4 h-4')}
+              <span>Favourite Angle</span>
+            </button>
+            <button onclick="exploreDeeperRabbitHole('${selected.id}')" class="candy-btn w-full py-2.5 px-4 bg-white text-[#24332C] font-bold text-xs flex items-center gap-2.5">
+              ${SVG.icon('layers', 'w-4 h-4')}
+              <span>Explore Deeper</span>
+            </button>
+            <button onclick="sendIdeaToVoiceover('${selected.id}')" class="candy-btn w-full py-2.5 px-4 bg-white text-[#24332C] font-bold text-xs flex items-center gap-2.5">
+              ${SVG.icon('mic', 'w-4 h-4')}
+              <span>Turn Into Voiceover</span>
+            </button>
+            <button onclick="exportVaultAsMarkdown()" class="candy-btn w-full py-2.5 px-4 bg-white text-[#24332C] font-bold text-xs flex items-center gap-2.5">
+              ${SVG.icon('export', 'w-4 h-4')}
+              <span>Export Markdown</span>
+            </button>
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderFloatingBottomBar() {
+      const items = [
+        { id: 'home', label: 'Home', icon: 'home' },
+        { id: 'dump', label: 'Dump', icon: 'dump' },
+        { id: 'studio', label: 'Studio', icon: 'clover' },
+        { id: 'diary', label: 'Diary', icon: 'diary' },
+        { id: 'vault', label: 'Vault', icon: 'vault' }
+      ];
+
+      return `
+        <div class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.25rem)] max-w-md">
+          <div class="ios-glass-dock rounded-full p-1.5 flex items-center justify-between gap-1">
+            ${items.map(it => {
+              const active = state.activeTab === it.id;
+              return `
+                <button
+                  onclick="setTab('${it.id}')"
+                  class="flex-1 min-w-0 py-1.5 px-1 sm:px-2.5 rounded-full flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-bold transition-all ${
+                    active
+                      ? 'bg-[#FF69B4] text-white glow-pink'
+                      : 'text-[#24332C]/80 hover:bg-white/85'
+                  }"
+                >
+                  ${SVG.icon(it.icon, 'w-4 h-4')}
+                  <span class="truncate max-w-full">${it.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ============================================================================
+    // 10. VIEW SCREENS
+    // ============================================================================
+    function renderHomeView() {
+      const recentPerspectives = (state.currentBatch.length > 0 ? state.currentBatch : state.vaultIdeas).slice(0, 3);
+      const favCount = state.vaultIdeas.filter(i => i.favourite).length;
+      const liveReady = isLiveGeminiReady();
+      const pillStyles = [
+        'bg-[#FF69B4]/15 text-[#24332C] hover:bg-[#FF69B4] hover:text-white',
+        'bg-[#87CEEB]/35 text-[#24332C] hover:bg-[#87CEEB]',
+        'bg-[#B19CD9]/30 text-[#24332C] hover:bg-[#B19CD9]',
+        'bg-[#FFD700]/35 text-[#24332C] hover:bg-[#FFD700]',
+        'bg-[#B7D7A3]/45 text-[#24332C] hover:bg-[#25AD81] hover:text-white',
+        'bg-[#F5B5C9]/45 text-[#24332C] hover:bg-[#ED74A7] hover:text-white',
+        'bg-[#BFDBD8]/50 text-[#24332C] hover:bg-[#87CEEB]',
+        'bg-[#B19CD9]/30 text-[#24332C] hover:bg-[#FF69B4] hover:text-white'
+      ];
+
+      return `
+        <div class="space-y-6 sm:space-y-8 min-w-0">
+          ${!liveReady ? `
+            <div class="candy-card bg-[#FFFDF9] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5 border border-[#B19CD9]/40">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${SVG.icon('key', 'w-5 h-5')}
+                <p class="text-xs sm:text-sm font-bold text-[#24332C] leading-snug">
+                  Offline Engine aktif • Nak AI Gemini baca setiap topik bebas tanpa had? Sambung API Key kat Settings.
+                </p>
+              </div>
+              <button onclick="setTab('settings')" class="candy-pill px-3.5 py-1.5 bg-[#FFD700] text-[#24332C] glow-gold text-xs font-bold shrink-0">
+                Connect API Key
+              </button>
+            </div>
+          ` : ''}
+
+          <section class="candy-card bg-white p-5 sm:p-7 lg:p-9 relative overflow-hidden">
+            <div class="grid lg:grid-cols-12 gap-5 items-center relative z-10">
+              <div class="lg:col-span-7 space-y-3.5 min-w-0">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFD700] text-[#24332C] glow-gold text-[11px] sm:text-xs font-bold max-w-full">
+                  <span class="truncate">I’d share my perspective, not my day</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold text-[#24332C] tracking-tight leading-[1.1] break-words">
+                  See Things <span class="text-[#FF69B4]">Differently.</span>
+                </h1>
+                <p class="text-sm sm:text-base text-[#24332C]/80 font-medium leading-relaxed break-words">
+                  Your business. Your life. Your random thoughts. Turn them into perspectives worth sharing.
+                </p>
+
+                <div class="pt-1 space-y-3 min-w-0">
+                  <label for="home-main-input" class="block text-xs sm:text-sm font-bold text-[#24332C]">
+                    What’s on your mind?
+                  </label>
+                  <textarea
+                    id="home-main-input"
+                    rows="3"
+                    oninput="state.rawInput = this.value"
+                    onchange="state.rawInput = this.value"
+                    placeholder="Something about business, motherhood, money, marketing, life, or just a random thought..."
+                    class="candy-input w-full p-3.5 text-sm sm:text-base font-medium resize-none"
+                  >${escapeHtml(state.rawInput)}</textarea>
+
+                  <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 max-w-full">
+                    ${QUICK_CATEGORIES.map((cat, idx) => `
+                      <button
+                        onclick="handleQuickCategory('${cat.label}')"
+                        class="candy-pill shrink-0 px-3.5 py-1.5 text-xs font-bold ${pillStyles[idx % pillStyles.length]}"
+                      >
+                        ${cat.label}
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 pt-1">
+                    <button
+                      onclick="runGenerationPipeline({ jumpToStudio: true })"
+                      class="candy-btn w-full sm:w-auto justify-center px-5 py-3 bg-[#FF69B4] text-white font-bold text-sm inline-flex items-center gap-2 glow-pink"
+                    >
+                      ${SVG.icon('clover', 'w-5 h-5')}
+                      <span>Find the Perspective</span>
+                    </button>
+                    <button
+                      onclick="handleSurpriseMe()"
+                      class="candy-btn w-full sm:w-auto justify-center px-5 py-3 bg-[#87CEEB] text-[#24332C] font-bold text-sm inline-flex items-center gap-2 glow-sky"
+                    >
+                      ${SVG.icon('shuffle', 'w-5 h-5')}
+                      <span>Surprise Me</span>
+                    </button>
+                    <button
+                      onclick="setTab('dump')"
+                      class="candy-pill w-full sm:w-auto justify-center px-4 py-2.5 bg-[#B19CD9] text-[#24332C] glow-lavender font-bold text-xs sm:text-sm inline-flex items-center gap-2"
+                    >
+                      ${SVG.icon('dump', 'w-4 h-4')}
+                      <span>Full Brain Dump</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex flex-col items-center justify-center min-w-0">
+                ${SVG.heroIllustration()}
+                <div class="mt-2 px-4 py-3 rounded-2xl bg-[#F8ECD0] shadow-[0_10px_24px_-6px_rgba(177,156,217,0.28)] text-center max-w-xs w-full">
+                  <p class="text-xs font-bold text-[#24332C] leading-snug">
+                    “Grow on your perspective, never on one niche or one topic.”
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <button onclick="setTab('studio')" class="candy-card candy-card-hover bg-[#FF69B4] text-white p-4 text-left min-w-0 glow-pink">
+              <div class="text-[11px] font-bold uppercase opacity-95 truncate">Active Angles</div>
+              <div class="text-2xl sm:text-3xl font-bold mt-0.5">${state.currentBatch.length}</div>
+              <div class="text-[11px] font-medium mt-0.5 opacity-95 truncate">Ready to remix</div>
+            </button>
+            <button onclick="setTab('vault')" class="candy-card candy-card-hover bg-[#87CEEB] text-[#24332C] p-4 text-left min-w-0 glow-sky">
+              <div class="text-[11px] font-bold uppercase opacity-90 truncate">Saved Ideas</div>
+              <div class="text-2xl sm:text-3xl font-bold mt-0.5">${state.vaultIdeas.length}</div>
+              <div class="text-[11px] font-bold mt-0.5 opacity-80 truncate">In Idea Vault</div>
+            </button>
+            <button onclick="setTab('favourites')" class="candy-card candy-card-hover bg-[#B19CD9] text-[#24332C] p-4 text-left min-w-0 glow-lavender">
+              <div class="text-[11px] font-bold uppercase truncate">Favourites</div>
+              <div class="text-2xl sm:text-3xl font-bold mt-0.5">${favCount}</div>
+              <div class="text-[11px] font-bold mt-0.5 opacity-80 truncate">Pinned angles</div>
+            </button>
+            <button onclick="setTab('diary')" class="candy-card candy-card-hover bg-[#FFD700] text-[#24332C] p-4 text-left min-w-0 glow-gold">
+              <div class="text-[11px] font-bold uppercase truncate">Content Diary</div>
+              <div class="text-2xl sm:text-3xl font-bold mt-0.5">${state.diaryEntries.length}</div>
+              <div class="text-[11px] font-bold mt-0.5 opacity-80 truncate">Real moments</div>
+            </button>
+          </section>
+
+          <section class="space-y-4 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h2 class="text-lg sm:text-2xl font-bold text-[#24332C]">Recent Perspectives</h2>
+                <p class="text-xs sm:text-sm text-[#24332C]/75 font-medium">
+                  Switch between Short, Medium, Long or toggle English / Manglish anytime.
+                </p>
+              </div>
+              <button onclick="setTab('studio')" class="candy-pill px-3.5 py-2 bg-[#87CEEB] text-[#24332C] glow-sky font-bold text-xs shrink-0">
+                Open Studio
+              </button>
+            </div>
+
+            <div class="space-y-4">
+              ${recentPerspectives.map(idea => renderIdeaCard(idea, { compact: true })).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderDumpView() {
+      return `
+        <div class="space-y-6 min-w-0">
+          <div class="candy-card bg-[#87CEEB] text-[#24332C] glow-sky p-5 sm:p-8">
+            <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#FFD700] text-[#24332C] glow-gold">Unstructured Creative Input</span>
+            <h1 class="text-2xl sm:text-4xl font-bold mt-2">Dump Your Brain</h1>
+            <p class="text-xs sm:text-base text-[#24332C]/90 mt-1 max-w-2xl">
+              Messy thoughts, half-baked business ideas, screenshots, working mom observations, frustrations, or things you disagree with.
+            </p>
+          </div>
+
+          <div class="candy-card bg-white p-5 sm:p-8 space-y-5">
+            <div>
+              <label for="dump-main-input" class="block text-sm font-bold text-[#24332C] mb-2">
+                Raw Thought / Moment / Observation
+              </label>
+              <textarea
+                id="dump-main-input"
+                rows="5"
+                oninput="state.rawInput = this.value"
+                onchange="state.rawInput = this.value"
+                placeholder="Something about business, motherhood, money, marketing, life, or just a random thought. Dump it here..."
+                class="candy-input w-full p-3.5 sm:p-4 text-sm sm:text-base font-medium resize-y"
+              >${escapeHtml(state.rawInput)}</textarea>
+            </div>
+
+            ${state.selectedMode === 'MODE_G' ? `
+              <div class="p-4 rounded-2xl bg-[#F5B5C9]/30 shadow-[0_6px_16px_-4px_rgba(237,116,167,0.18)]">
+                <label class="block text-sm font-bold text-[#24332C] mb-1.5">
+                  Idea Collision — Second Unrelated Thought
+                </label>
+                <input
+                  type="text"
+                  value="${escapeHtml(state.collisionInputB)}"
+                  oninput="state.collisionInputB = this.value"
+                  placeholder="e.g., Toddlers refusing to sleep vs entrepreneurs refusing to rest..."
+                  class="candy-input w-full px-3.5 py-2.5 text-sm font-medium"
+                />
+              </div>
+            ` : ''}
+
+            <div
+              id="brain-drop-zone"
+              ondragover="event.preventDefault(); this.classList.add('drop-zone-active');"
+              ondragleave="this.classList.remove('drop-zone-active');"
+              ondrop="event.preventDefault(); this.classList.remove('drop-zone-active'); handleFilesAdded(event.dataTransfer.files);"
+              onclick="document.getElementById('dump-file-input').click()"
+              class="rounded-3xl bg-[#F8ECD0]/85 p-5 text-center cursor-pointer transition-all shadow-[inset_0_2px_8px_rgba(36,51,44,0.04)] hover:bg-[#BFDBD8]/30"
+            >
+              ${SVG.dumpIllustration()}
+              <div class="font-bold text-sm sm:text-base text-[#24332C] mt-2">
+                Drop screenshots, notes, PDFs, or text files here
+              </div>
+              <p class="text-xs text-[#24332C]/75 font-medium mt-1">
+                Tap to browse multiple files from your device
+              </p>
+              <input
+                id="dump-file-input"
+                type="file"
+                multiple
+                class="hidden"
+                onchange="handleFilesAdded(this.files)"
+              />
+            </div>
+
+            ${state.uploadedFiles.length > 0 ? `
+              <div class="space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#24332C]/70">Attached Files (${state.uploadedFiles.length})</div>
+                <div class="flex flex-wrap gap-2">
+                  ${state.uploadedFiles.map((f, idx) => `
+                    <div class="px-3 py-1.5 rounded-2xl bg-[#25AD81] text-white text-xs font-bold flex items-center gap-2 shadow-[0_4px_10px_-2px_rgba(37,173,129,0.35)]">
+                      <span class="truncate max-w-[180px]">${escapeHtml(f.name)}</span>
+                      <button onclick="state.uploadedFiles.splice(${idx}, 1); renderApp();" class="underline">Remove</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div>
+              <div class="text-sm font-bold text-[#24332C] mb-2.5">Choose a Perspective Mode</div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                ${GENERATION_MODES.map(mode => {
+                  const selected = state.selectedMode === mode.id;
+                  return `
+                    <button
+                      onclick="state.selectedMode = '${mode.id}'; renderApp();"
+                      class="p-4 rounded-3xl text-left transition-all ${
+                        selected
+                          ? `${mode.color} shadow-[0_12px_24px_-6px_rgba(36,51,44,0.2)] -translate-y-0.5`
+                          : 'bg-[#F8ECD0]/90 text-[#24332C] hover:bg-white shadow-[0_4px_12px_-3px_rgba(36,51,44,0.06)]'
+                      }"
+                    >
+                      <div class="text-[10px] font-bold uppercase tracking-wider opacity-85">${mode.code}</div>
+                      <div class="font-bold text-sm mt-0.5">${mode.name}</div>
+                      <p class="text-xs mt-1 opacity-90 leading-snug">${mode.desc}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-1">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#24332C]/75 mb-2">Number of Perspectives</label>
+                <div class="flex flex-wrap gap-2">
+                  ${[3, 5, 10, 20].map(num => `
+                    <button
+                      onclick="state.ideaCount = ${num}; renderApp();"
+                      class="candy-pill px-3.5 py-2 text-xs font-bold ${
+                        state.ideaCount === num ? 'bg-[#ED74A7] text-white' : 'bg-[#F8ECD0] text-[#24332C]'
+                      }"
+                    >
+                      ${num} Ideas
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#24332C]/75 mb-2">Content Format</label>
+                <select
+                  onchange="state.selectedFormat = this.value; renderApp();"
+                  class="candy-input w-full px-3.5 py-2.5 text-sm font-bold"
+                >
+                  ${CONTENT_FORMATS.map(fmt => `
+                    <option value="${fmt}" ${state.selectedFormat === fmt ? 'selected' : ''}>${fmt}</option>
+                  `).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 pt-2">
+              <button
+                onclick="runGenerationPipeline({ jumpToStudio: true })"
+                class="candy-btn w-full sm:w-auto justify-center px-6 py-3.5 bg-[#ED74A7] text-white font-bold text-sm sm:text-base inline-flex items-center gap-2"
+              >
+                ${SVG.icon('clover', 'w-5 h-5')}
+                <span>Extract ${state.ideaCount} Perspectives</span>
+              </button>
+              <button
+                onclick="state.rawInput = ''; state.collisionInputB = ''; state.uploadedFiles = []; renderApp();"
+                class="candy-pill w-full sm:w-auto justify-center px-4 py-3 bg-white text-[#24332C] font-bold text-xs"
+              >
+                Clear Dump
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudioView() {
+      const activeMode = GENERATION_MODES.find(m => m.id === state.selectedMode) || GENERATION_MODES[0];
+
+      return `
+        <div class="space-y-6 min-w-0">
+          <section class="candy-card bg-white p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-3.5 py-1 rounded-full text-xs font-bold shadow-[0_4px_10px_-2px_rgba(36,51,44,0.12)] ${activeMode.color}">${activeMode.name}</span>
+                  <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#F8ECD0] text-[#24332C]">
+                    ${state.currentBatch.length} Perspectives
+                  </span>
+                </div>
+                <h1 class="text-xl sm:text-3xl font-bold text-[#24332C] mt-2">Perspective Discovery Studio</h1>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                ${renderLengthToggle()}
+                <button
+                  onclick="runGenerationPipeline({ jumpToStudio: false })"
+                  class="candy-btn px-4 py-2 bg-[#ED74A7] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
+                >
+                  ${SVG.icon('shuffle', 'w-4 h-4')}
+                  <span>Fresh Batch</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
+              ${[
+                { step: '01', label: 'The Moment', bg: 'bg-[#FF69B4] text-white glow-pink' },
+                { step: '02', label: 'Observation', bg: 'bg-[#87CEEB] text-[#24332C] glow-sky' },
+                { step: '03', label: 'What It Means', bg: 'bg-[#B19CD9] text-[#24332C] glow-lavender' },
+                { step: '04', label: 'POV Shift', bg: 'bg-[#FFD700] text-[#24332C] glow-gold' },
+                { step: '05', label: 'Living Content', bg: 'bg-[#25AD81] text-white glow-emerald' }
+              ].map(s => `
+                <div class="p-2.5 rounded-2xl ${s.bg} text-center">
+                  <div class="text-[10px] font-bold opacity-85">STEP ${s.step}</div>
+                  <div class="text-xs font-bold mt-0.5 truncate">${s.label}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <input
+                id="studio-inline-input"
+                type="text"
+                value="${escapeHtml(state.rawInput)}"
+                oninput="state.rawInput = this.value"
+                onchange="state.rawInput = this.value"
+                placeholder="Tweak your moment or drop a new thought..."
+                class="candy-input flex-1 px-3.5 py-2.5 text-sm font-medium min-w-0"
+              />
+              <select
+                onchange="state.selectedMode = this.value; renderApp();"
+                class="candy-input px-3 py-2.5 text-xs font-bold"
+              >
+                ${GENERATION_MODES.map(m => `<option value="${m.id}" ${state.selectedMode === m.id ? 'selected' : ''}>${m.code}: ${m.name}</option>`).join('')}
+              </select>
+              <button
+                onclick="runGenerationPipeline({ jumpToStudio: false })"
+                class="candy-btn px-4 py-2.5 bg-[#B7D7A3] text-[#24332C] font-bold text-xs sm:text-sm shrink-0"
+              >
+                Refract Angle
+              </button>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${state.currentBatch.length > 0
+              ? state.currentBatch.map(idea => renderIdeaCard(idea, { compact: false })).join('')
+              : `
+                <div class="candy-card bg-white p-8 text-center space-y-4">
+                  <h3 class="text-xl font-bold text-[#24332C]">No Active Batch Yet</h3>
+                  <p class="text-sm text-[#24332C]/75 max-w-md mx-auto">Dump a thought or hit Surprise Me to discover unexpected angles from everyday life.</p>
+                  <button onclick="handleSurpriseMe()" class="candy-btn px-6 py-3 bg-[#ED74A7] text-white font-bold text-sm">Surprise Me</button>
+                </div>
+              `
+            }
+          </section>
+        </div>
+      `;
+    }
+
+    function renderDiaryView() {
+      return `
+        <div class="space-y-6 min-w-0">
+          <section class="candy-card bg-[#25AD81] text-white p-5 sm:p-8 shadow-[0_16px_34px_-10px_rgba(37,173,129,0.45)]">
+            <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#F8ECD0] text-[#24332C] shadow-[0_4px_10px_-2px_rgba(36,51,44,0.12)]">Content Diaries Before Anything Else</span>
+            <h1 class="text-2xl sm:text-4xl font-bold mt-2">Content Diary</h1>
+            <p class="text-xs sm:text-base text-white/95 mt-1 max-w-2xl">
+              Record real moments without forcing them into content right away. Grow on your perspective, never on one niche or one topic.
+            </p>
+          </section>
+
+          <section class="candy-card bg-white p-5 sm:p-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-lg sm:text-xl font-bold text-[#24332C]">Record a Real Moment</h2>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-[#24332C] bg-[#F8ECD0] px-3.5 py-1.5 rounded-full shadow-[0_4px_10px_-2px_rgba(36,51,44,0.08)]">
+                <input
+                  type="checkbox"
+                  ${state.diaryAnonymise ? 'checked' : ''}
+                  onchange="state.diaryAnonymise = this.checked; renderApp();"
+                  class="accent-[#ED74A7] w-4 h-4"
+                />
+                <span>Anonymise personal details</span>
+              </label>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#ED74A7] mb-1.5">1. The Moment (What happened?)</label>
+                <textarea
+                  rows="3"
+                  oninput="state.diaryMoment = this.value"
+                  placeholder="e.g., Leaving work at 3pm while everyone watches you go..."
+                  class="candy-input w-full p-3 text-sm font-medium"
+                >${escapeHtml(state.diaryMoment)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#25AD81] mb-1.5">2. The Thought (What did I think?)</label>
+                <textarea
+                  rows="3"
+                  oninput="state.diaryThought = this.value"
+                  placeholder="e.g., Why do I feel guilty leaving on time even when all my work is done?"
+                  class="candy-input w-full p-3 text-sm font-medium"
+                >${escapeHtml(state.diaryThought)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#24332C] mb-1.5">3. The Observation (What did I notice?)</label>
+                <textarea
+                  rows="3"
+                  oninput="state.diaryObservation = this.value"
+                  placeholder="e.g., Office culture rewards visible hours over actual output."
+                  class="candy-input w-full p-3 text-sm font-medium"
+                >${escapeHtml(state.diaryObservation)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#24332C] mb-1.5">4. What It Means (The Perspective)</label>
+                <textarea
+                  rows="3"
+                  oninput="state.diaryPerspective = this.value"
+                  placeholder="e.g., What it's like to juggle ambition with being a present mum, and the guilt that comes with both."
+                  class="candy-input w-full p-3 text-sm font-medium"
+                >${escapeHtml(state.diaryPerspective)}</textarea>
+              </div>
+            </div>
+
+            <button onclick="handleSaveDiaryEntry()" class="candy-btn w-full sm:w-auto justify-center px-6 py-3 bg-[#ED74A7] text-white font-bold text-sm inline-flex items-center gap-2">
+              ${SVG.icon('diary', 'w-4 h-4')}
+              <span>Save Moment to Diary</span>
+            </button>
+          </section>
+
+          <section class="space-y-4">
+            <h2 class="text-lg sm:text-xl font-bold text-[#24332C]">Recorded Moments (${state.diaryEntries.length})</h2>
+            ${state.diaryEntries.map(entry => `
+              <div class="candy-card bg-white p-5 sm:p-6 space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#F8ECD0] text-[#24332C]">
+                      ${formatDateShort(entry.createdAt)}
+                    </span>
+                    ${entry.anonymised ? `<span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#B7D7A3] text-[#24332C]">Privacy Protected</span>` : ''}
+                  </div>
+                  <button
+                    onclick="generateFromDiaryEntry('${entry.id}')"
+                    class="candy-btn px-4 py-2 bg-[#25AD81] text-white font-bold text-xs inline-flex items-center gap-1.5"
+                  >
+                    ${SVG.icon('clover', 'w-4 h-4')}
+                    <span>Generate Perspectives</span>
+                  </button>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3 text-sm">
+                  <div class="p-3.5 rounded-2xl bg-[#F8ECD0]">
+                    <div class="text-[11px] font-bold uppercase text-[#ED74A7]">The Moment</div>
+                    <p class="font-medium text-[#24332C] mt-1 break-words">${escapeHtml(entry.moment)}</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#F8ECD0]">
+                    <div class="text-[11px] font-bold uppercase text-[#25AD81]">The Thought</div>
+                    <p class="font-medium text-[#24332C] mt-1 break-words">${escapeHtml(entry.thought)}</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#BFDBD8]/50">
+                    <div class="text-[11px] font-bold uppercase text-[#24332C]">The Observation</div>
+                    <p class="font-medium text-[#24332C] mt-1 break-words">${escapeHtml(entry.observation)}</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#B7D7A3] text-[#24332C] shadow-[0_6px_14px_-4px_rgba(183,215,163,0.45)]">
+                    <div class="text-[11px] font-bold uppercase">What It Means</div>
+                    <p class="font-bold mt-1 break-words">${escapeHtml(entry.perspective)}</p>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    function renderVoiceoverView() {
+      const activeVO = state.currentVoiceover || state.voiceovers[0] || null;
+      const voLang = activeVO ? (state.language === 'MANGLISH' ? activeVO.manglish : activeVO.en) : null;
+
+      return `
+        <div class="space-y-6 min-w-0">
+          <section class="candy-card bg-[#FF69B4] text-white glow-pink p-5 sm:p-8">
+            <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#FFD700] text-[#24332C] glow-gold">Start With Voiceovers</span>
+            <h1 class="text-2xl sm:text-4xl font-bold mt-2">Voiceover Studio</h1>
+            <p class="text-xs sm:text-base text-white/95 mt-1 max-w-2xl">
+              Film your real life and say what you think, without staring into a lens.
+            </p>
+          </section>
+
+          <section class="candy-card bg-white p-4 sm:p-8 space-y-4">
+            <div class="space-y-3">
+              <label class="block text-sm font-bold text-[#24332C]">What thought or everyday scene is this voiceover built around?</label>
+              <textarea
+                id="vo-topic-input"
+                rows="3"
+                oninput="state.voTopic = this.value"
+                onchange="state.voTopic = this.value"
+                placeholder="e.g., Kenapa ek ramai sangat nak duit tapi taknak keluar modal, taknak promote. Dah tu macam mana?"
+                class="candy-input w-full p-3.5 text-sm sm:text-base font-medium"
+              >${escapeHtml(state.voTopic)}</textarea>
+
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-[#24332C]/75 mb-1.5">Target Duration</label>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${['15 seconds', '30 seconds', '45 seconds', '60 seconds', '90 seconds'].map(dur => `
+                      <button
+                        onclick="state.voDuration = '${dur}'; renderApp();"
+                        class="candy-pill px-3 py-1.5 text-xs font-bold ${
+                          state.voDuration === dur ? 'bg-[#25AD81] text-white' : 'bg-[#F8ECD0] text-[#24332C]'
+                        }"
+                      >
+                        ${dur}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <button onclick="handleGenerateVoiceover()" class="candy-btn w-full sm:w-auto justify-center px-5 py-3 bg-[#ED74A7] text-white font-bold text-sm inline-flex items-center gap-2">
+                  ${SVG.icon('mic', 'w-5 h-5')}
+                  <span>Create Voiceover Script</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          ${activeVO && voLang ? `
+            <section class="candy-card bg-[#BFDBD8] text-[#24332C] p-5 sm:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#24332C]/[0.07] pb-4">
+                <div class="min-w-0">
+                  <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#B7D7A3] text-[#24332C] shadow-[0_4px_10px_-2px_rgba(36,51,44,0.08)] inline-block">
+                    ${escapeHtml(activeVO.duration)} • ${escapeHtml(activeVO.paceGuide)}
+                  </span>
+                  <h2 class="text-lg sm:text-xl font-bold mt-2">
+                    ${state.language === 'MANGLISH' ? 'Skrip Voiceover (Manglish)' : 'Voiceover Script (English)'}
+                  </h2>
+                </div>
+                <button
+                  onclick="copyActiveVoiceover()"
+                  class="candy-btn px-4 py-2 bg-[#ED74A7] text-white font-bold text-xs inline-flex items-center gap-1.5"
+                >
+                  ${SVG.icon('copy', 'w-4 h-4')}
+                  <span>Copy Script</span>
+                </button>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-3.5">
+                <div class="p-4 rounded-2xl bg-[#25AD81] text-white shadow-[0_8px_20px_-6px_rgba(37,173,129,0.45)]">
+                  <div class="text-xs font-bold uppercase tracking-wider">Video Concept (What to Film)</div>
+                  <p class="text-sm font-medium mt-1.5 leading-relaxed">${escapeHtml(voLang.videoConcept)}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#ED74A7] text-white shadow-[0_8px_20px_-6px_rgba(237,116,167,0.45)]">
+                  <div class="text-xs font-bold uppercase tracking-wider">On-Screen Text Hook</div>
+                  <p class="text-base font-bold mt-1.5 leading-snug">“${escapeHtml(voLang.hook)}”</p>
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-5 rounded-2xl bg-white text-[#24332C] shadow-[0_8px_22px_-6px_rgba(36,51,44,0.08)]">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#25AD81] mb-2">Spoken Narration</div>
+                <p class="text-sm sm:text-base font-medium whitespace-pre-line leading-relaxed break-words">${escapeHtml(voLang.voiceover)}</p>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-3.5">
+                <div class="p-4 rounded-2xl bg-[#F8ECD0] shadow-[0_6px_16px_-4px_rgba(36,51,44,0.06)]">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#25AD81]">Visual Direction & Pacing</div>
+                  <p class="text-xs sm:text-sm mt-1.5 whitespace-pre-line leading-relaxed font-medium">${escapeHtml(voLang.visualDirection)}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#B7D7A3] shadow-[0_6px_16px_-4px_rgba(183,215,163,0.45)]">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#24332C]">Memorable Ending Line</div>
+                  <p class="text-sm sm:text-base font-bold mt-1.5 leading-snug">“${escapeHtml(voLang.ending)}”</p>
+                </div>
+              </div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderVaultView(onlyFavourites = false) {
+      let items = [...state.vaultIdeas];
+      if (onlyFavourites) {
+        items = items.filter(i => i.favourite);
+      }
+
+      if (state.vaultCollectionFilter !== 'ALL') {
+        items = items.filter(i => i.collection === state.vaultCollectionFilter);
+      }
+      if (state.vaultFormatFilter !== 'ALL') {
+        items = items.filter(i => i.format === state.vaultFormatFilter);
+      }
+      if (state.vaultSearch.trim()) {
+        const q = state.vaultSearch.toLowerCase();
+        items = items.filter(i =>
+          (i.en?.medium || '').toLowerCase().includes(q) ||
+          (i.manglish?.medium || '').toLowerCase().includes(q) ||
+          (i.category || '').toLowerCase().includes(q) ||
+          (i.originalMoment || '').toLowerCase().includes(q)
+        );
+      }
+
+      if (state.vaultSort === 'PERSPECTIVE') {
+        items.sort((a, b) => a.category.localeCompare(b.category));
+      } else if (state.vaultSort === 'FORMAT') {
+        items.sort((a, b) => a.format.localeCompare(b.format));
+      } else {
+        items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+
+      return `
+        <div class="space-y-6 min-w-0">
+          <section class="candy-card bg-white p-4 sm:p-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 class="text-xl sm:text-3xl font-bold text-[#24332C]">
+                  ${onlyFavourites ? 'Favourite Perspectives' : 'Idea Vault'}
+                </h1>
+                <p class="text-xs sm:text-sm text-[#24332C]/75 font-medium">
+                  ${items.length} saved ${items.length === 1 ? 'perspective' : 'perspectives'} • Search, filter, remix, or export anytime.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${renderLengthToggle()}
+                <button onclick="exportVaultAsMarkdown()" class="candy-btn px-3.5 py-2 bg-[#B7D7A3] text-[#24332C] font-bold text-xs inline-flex items-center gap-1.5">
+                  ${SVG.icon('export', 'w-4 h-4')}
+                  <span>Export All</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+              <div class="relative">
+                <input
+                  type="text"
+                  value="${escapeHtml(state.vaultSearch)}"
+                  oninput="state.vaultSearch = this.value; renderApp();"
+                  placeholder="Search ideas, hooks..."
+                  class="candy-input w-full pl-9 pr-3 py-2 text-xs font-bold"
+                />
+                <span class="absolute left-3 top-2">${SVG.icon('search', 'w-4 h-4')}</span>
+              </div>
+
+              <select onchange="state.vaultCollectionFilter = this.value; renderApp();" class="candy-input px-3 py-2 text-xs font-bold">
+                <option value="ALL">All Collections</option>
+                ${state.collections.map(c => `<option value="${escapeHtml(c)}" ${state.vaultCollectionFilter === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+              </select>
+
+              <select onchange="state.vaultFormatFilter = this.value; renderApp();" class="candy-input px-3 py-2 text-xs font-bold">
+                <option value="ALL">All Formats</option>
+                ${CONTENT_FORMATS.slice(1).map(f => `<option value="${f}" ${state.vaultFormatFilter === f ? 'selected' : ''}>${f}</option>`).join('')}
+              </select>
+
+              <select onchange="state.vaultSort = this.value; renderApp();" class="candy-input px-3 py-2 text-xs font-bold">
+                <option value="DATE_DESC" ${state.vaultSort === 'DATE_DESC' ? 'selected' : ''}>Sort: Newest First</option>
+                <option value="PERSPECTIVE" ${state.vaultSort === 'PERSPECTIVE' ? 'selected' : ''}>Sort: Perspective Type</option>
+                <option value="FORMAT" ${state.vaultSort === 'FORMAT' ? 'selected' : ''}>Sort: Format</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            ${items.length > 0
+              ? items.map(idea => renderIdeaCard(idea, { compact: false, allowDelete: true })).join('')
+              : `
+                <div class="candy-card bg-white p-8 text-center space-y-3">
+                  <h3 class="text-xl font-bold text-[#24332C]">No Matching Perspectives Found</h3>
+                  <p class="text-sm text-[#24332C]/75">Try clearing your filters or generate fresh angles from Dump Your Brain.</p>
+                  <button onclick="state.vaultSearch = ''; state.vaultCollectionFilter = 'ALL'; state.vaultFormatFilter = 'ALL'; renderApp();" class="candy-pill px-4 py-2 bg-[#F8ECD0] text-[#24332C] font-bold text-xs">
+                    Reset Filters
+                  </button>
+                </div>
+              `
+            }
+          </section>
+        </div>
+      `;
+    }
+
+    function renderCollectionsView() {
+      const cardColors = [
+        'bg-[#FF69B4] text-white glow-pink',
+        'bg-[#87CEEB] text-[#24332C] glow-sky',
+        'bg-[#B19CD9] text-[#24332C] glow-lavender',
+        'bg-[#FFD700] text-[#24332C] glow-gold',
+        'bg-[#25AD81] text-white glow-emerald',
+        'bg-[#B7D7A3] text-[#24332C] glow-emerald'
+      ];
+
+      return `
+        <div class="space-y-6 min-w-0">
+          <section class="candy-card bg-white p-4 sm:p-8 space-y-4">
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#24332C]">Collections</h1>
+            <p class="text-xs sm:text-sm text-[#24332C]/75 font-medium">
+              Organize your perspectives across life, business, motherhood, and random late-night thoughts without locking yourself into one niche.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 max-w-md pt-1">
+              <input
+                id="new-collection-input"
+                type="text"
+                placeholder="New custom collection name..."
+                class="candy-input flex-1 px-3.5 py-2.5 text-sm font-bold"
+              />
+              <button onclick="handleAddCustomCollection()" class="candy-btn px-5 py-2.5 bg-[#ED74A7] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5">
+                ${SVG.icon('plus', 'w-4 h-4')}
+                <span>Add Collection</span>
+              </button>
+            </div>
+          </section>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${state.collections.map((col, idx) => {
+              const count = state.vaultIdeas.filter(i => i.collection === col).length;
+              const style = cardColors[idx % cardColors.length];
+              return `
+                <button
+                  onclick="selectCollectionByIndex(${idx})"
+                  class="candy-card candy-card-hover p-5 text-left ${style} flex flex-col justify-between min-h-[112px]"
+                >
+                  <div class="flex items-center justify-between">
+                    ${SVG.icon('folder', 'w-6 h-6')}
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#F8ECD0] text-[#24332C] shadow-[0_3px_8px_-2px_rgba(36,51,44,0.12)]">
+                      ${count} ${count === 1 ? 'idea' : 'ideas'}
+                    </span>
+                  </div>
+                  <div class="font-bold text-lg mt-3 break-words">${escapeHtml(col)}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHistoryView() {
+      return `
+        <div class="space-y-6 min-w-0">
+          <section class="candy-card bg-white p-5 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 class="text-xl sm:text-3xl font-bold text-[#24332C]">Originality & Generation History</h1>
+              <p class="text-xs sm:text-sm text-[#24332C]/75 font-medium mt-1">
+                Perspective Studio tracks past hooks and angles locally so new generations avoid repeating old metaphors or conclusions.
+              </p>
+            </div>
+            <button
+              onclick="state.generationHistory = []; persistState(); renderApp(); showToast('Originality Memory Reset', '', 'emerald');"
+              class="candy-pill px-4 py-2 bg-[#F8ECD0] text-[#24332C] font-bold text-xs"
+            >
+              Reset Memory Log
+            </button>
+          </section>
+
+          <div class="candy-card bg-white p-5 sm:p-6 space-y-3">
+            ${state.generationHistory.length > 0
+              ? state.generationHistory.slice(0, 30).map(h => `
+                <div class="p-3.5 rounded-2xl bg-[#F8ECD0] shadow-[0_4px_12px_-3px_rgba(36,51,44,0.06)] flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#25AD81] text-white">${escapeHtml(h.category)}</span>
+                    <div class="font-bold text-sm text-[#24332C] mt-1 break-words">${escapeHtml(h.hook)}</div>
+                  </div>
+                  <span class="text-xs font-bold text-[#24332C]/65 shrink-0">${formatDateShort(h.timestamp)}</span>
+                </div>
+              `).join('')
+              : `<p class="text-sm text-[#24332C]/70">No history logged yet.</p>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSettingsView() {
+      const liveConnected = isLiveGeminiReady();
+
+      return `
+        <div class="space-y-6 min-w-0">
+          <section class="candy-card bg-white p-5 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-[#F5B5C9] shadow-[0_6px_16px_-4px_rgba(245,181,201,0.5)] flex items-center justify-center shrink-0">
+                  ${SVG.icon('key', 'w-6 h-6')}
+                </div>
+                <div>
+                  <span class="px-3 py-0.5 rounded-full text-[11px] font-bold ${
+                    liveConnected ? 'bg-[#B7D7A3] text-[#24332C]' : 'bg-[#BFDBD8] text-[#24332C]'
+                  }">
+                    ${liveConnected ? `Live Gemini Connected (${getActiveGeminiModel()})` : 'Offline Engine Active (Add Gemini Key Below)'}
+                  </span>
+                  <h1 class="text-xl sm:text-3xl font-bold text-[#24332C] mt-1">Gemini API & Model Settings</h1>
+                </div>
+              </div>
+
+              <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer bg-[#F8ECD0] px-3.5 py-2 rounded-full shadow-[0_4px_10px_-2px_rgba(36,51,44,0.08)]">
+                <input
+                  type="checkbox"
+                  ${state.apiConfig.enabled ? 'checked' : ''}
+                  onchange="state.apiConfig.enabled = this.checked; persistState(); renderApp();"
+                  class="accent-[#ED74A7] w-4 h-4"
+                />
+                <span>Use Gemini AI when Key is Set</span>
+              </label>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-3xl bg-[#F8ECD0] shadow-[inset_0_1px_5px_rgba(36,51,44,0.04)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="gemini-api-key-input" class="text-sm font-bold text-[#24332C]">
+                  1. Your Gemini API Key (Google AI Studio)
+                </label>
+                ${state.apiConfig.apiKey ? `
+                  <button
+                    onclick="state.apiConfig.apiKey = ''; persistState(); renderApp(); showToast('API Key Cleared', 'Switched back to Offline Studio Engine.', 'mist');"
+                    class="text-xs font-bold text-[#ED74A7] underline"
+                  >
+                    Remove Key
+                  </button>
+                ` : ''}
+              </div>
+              <input
+                id="gemini-api-key-input"
+                type="password"
+                value="${escapeHtml(state.apiConfig.apiKey)}"
+                oninput="state.apiConfig.apiKey = this.value; state.apiConfig.enabled = true; persistState();"
+                placeholder="Paste your Gemini API key here (AIzaSy...) — stored safely in your browser only"
+                class="candy-input w-full px-4 py-3 text-sm font-bold"
+              />
+              <p class="text-xs text-[#24332C]/80 leading-relaxed">
+                Your API key stays 100% private in your own browser storage and talks directly to Google’s Gemini API so it can read any unique topic or story you type with full AI intelligence.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-sm font-bold text-[#24332C]">
+                  2. Choose Your Gemini Model Mode
+                </div>
+                <button
+                  onclick="fetchAvailableGeminiModels()"
+                  ${state.isFetchingModels ? 'disabled' : ''}
+                  class="candy-pill px-3.5 py-1.5 bg-[#87CEEB] text-[#24332C] glow-sky text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  ${SVG.icon('clover', 'w-3.5 h-3.5')}
+                  <span>${state.isFetchingModels ? 'Fetching Models...' : 'Fetch Live Models From Key'}</span>
+                </button>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                ${GEMINI_MODELS.map(m => {
+                  const isSelected = state.apiConfig.model === m.id;
+                  return `
+                    <button
+                      onclick="state.apiConfig.model = '${m.id}'; persistState(); renderApp();"
+                      class="p-4 rounded-3xl text-left transition-all ${
+                        isSelected
+                          ? 'bg-[#25AD81] text-white shadow-[0_12px_26px_-6px_rgba(37,173,129,0.45)] -translate-y-0.5'
+                          : 'bg-[#F8ECD0]/90 text-[#24332C] hover:bg-white shadow-[0_4px_12px_-3px_rgba(36,51,44,0.06)]'
+                      }"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-sm sm:text-base">${m.name}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          isSelected ? 'bg-[#F8ECD0] text-[#24332C]' : 'bg-[#B7D7A3] text-[#24332C]'
+                        }">
+                          ${isSelected ? 'Selected' : m.tag}
+                        </span>
+                      </div>
+                      <p class="text-xs mt-1.5 opacity-90 leading-snug">${m.desc}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-[#BFDBD8]/45 space-y-2.5">
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-[#24332C] cursor-pointer">
+                  <input
+                    type="radio"
+                    name="gemini_model_choice"
+                    ${state.apiConfig.model === 'CUSTOM' ? 'checked' : ''}
+                    onchange="state.apiConfig.model = 'CUSTOM'; persistState(); renderApp();"
+                    class="accent-[#ED74A7]"
+                  />
+                  <span>Or specify / pick a live Gemini model ID:</span>
+                </label>
+                <input
+                  type="text"
+                  value="${escapeHtml(state.apiConfig.customModel || '')}"
+                  onfocus="state.apiConfig.model = 'CUSTOM';"
+                  oninput="state.apiConfig.model = 'CUSTOM'; state.apiConfig.customModel = this.value; persistState();"
+                  placeholder="e.g., gemini-3-flash-preview"
+                  class="candy-input w-full px-3.5 py-2 text-xs font-bold"
+                />
+                ${state.fetchedModels.length > 0 ? `
+                  <div class="pt-1 space-y-1.5">
+                    <div class="text-[11px] font-bold text-[#24332C]/80">
+                      Available Models on Your Key (Tap to Select):
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto p-1">
+                      ${state.fetchedModels.map(fm => {
+                        const activeFm = state.apiConfig.model === 'CUSTOM' && state.apiConfig.customModel === fm.id;
+                        return `
+                          <button
+                            onclick="selectFetchedGeminiModel('${escapeHtml(fm.id)}')"
+                            title="${escapeHtml(fm.description)}"
+                            class="candy-pill px-3 py-1.5 text-[11px] font-bold transition-all ${
+                              activeFm
+                                ? 'bg-[#25AD81] text-white glow-emerald'
+                                : 'bg-white text-[#24332C] hover:bg-[#FFD700]'
+                            }"
+                          >
+                            ${escapeHtml(fm.id)}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="saveGeminiSettings()" class="candy-btn px-6 py-3 bg-[#ED74A7] text-white font-bold text-sm inline-flex items-center gap-2 shadow-[0_10px_24px_-6px_rgba(237,116,167,0.5)]">
+                ${SVG.icon('check', 'w-4 h-4')}
+                <span>Save API & Model Settings</span>
+              </button>
+              <button onclick="setTab('home')" class="candy-pill px-4 py-2.5 bg-[#F8ECD0] text-[#24332C] font-bold text-xs">
+                Back to Studio
+              </button>
+            </div>
+          </section>
+
+          <section class="candy-card bg-white p-5 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-bold text-[#24332C]">Default Output Language</h2>
+              <p class="text-xs sm:text-sm text-[#24332C]/75">Applies across hooks, Short/Medium/Long posts, Voiceovers, and Remix outputs.</p>
+            </div>
+            ${renderLanguageSwitcher()}
+          </section>
+        </div>
+      `;
+    }
+
+    function renderFooter() {
+      return `
+        <footer class="mt-10 pt-5 pb-24 lg:pb-10 text-center">
+          <p class="text-xs sm:text-sm font-bold text-[#24332C]/75">
+            Made by Ellea Ellena | All Rights Reserved.
+          </p>
+        </footer>
+      `;
+    }
+
+    // ============================================================================
+    // 11. MAIN APPLICATION SHELL RENDERER
+    // ============================================================================
+    function renderApp() {
+      const app = document.getElementById('app');
+      if (!app) return;
+
+      if (!Array.isArray(state.currentBatch)) state.currentBatch = [];
+      if (!Array.isArray(state.vaultIdeas)) state.vaultIdeas = [];
+      if (!Array.isArray(state.diaryEntries)) state.diaryEntries = [];
+
+      try {
+        let mainContent = '';
+        switch (state.activeTab) {
+          case 'dump':
+            mainContent = renderDumpView();
+            break;
+          case 'studio':
+            mainContent = renderStudioView();
+            break;
+          case 'diary':
+            mainContent = renderDiaryView();
+            break;
+          case 'voiceover':
+            mainContent = renderVoiceoverView();
+            break;
+          case 'vault':
+            mainContent = renderVaultView(false);
+            break;
+          case 'favourites':
+            mainContent = renderVaultView(true);
+            break;
+          case 'collections':
+            mainContent = renderCollectionsView();
+            break;
+          case 'history':
+            mainContent = renderHistoryView();
+            break;
+          case 'settings':
+            mainContent = renderSettingsView();
+            break;
+          case 'home':
+          default:
+            mainContent = renderHomeView();
+            break;
+        }
+
+        const liveReady = isLiveGeminiReady();
+
+        app.innerHTML = `
+          <div class="flex-1 flex min-h-screen w-full max-w-full overflow-x-hidden">
+            ${renderSidebar()}
+            ${renderMobileDrawer()}
+
+            <div class="flex-1 flex flex-col min-w-0 max-w-full">
+              <header class="sticky top-0 z-30 bg-[#F8ECD0] shadow-[0_8px_26px_-8px_rgba(255,105,180,0.22)] px-3 sm:px-6 lg:px-8 py-2.5">
+                <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 min-w-0">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <button
+                      onclick="state.mobileMenuOpen = true; renderApp();"
+                      class="lg:hidden candy-pill w-9 h-9 bg-white text-[#24332C] flex items-center justify-center shrink-0"
+                      aria-label="Open menu"
+                    >
+                      ${SVG.icon('menu', 'w-5 h-5')}
+                    </button>
+                    <button onclick="setTab('home')" class="flex items-center gap-2 lg:hidden min-w-0">
+                      ${SVG.logo(30)}
+                      <span class="font-bold text-sm text-[#24332C] truncate">Perspective</span>
+                    </button>
+                    <button
+                      onclick="setTab('settings')"
+                      class="hidden lg:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-[0_6px_16px_-3px_rgba(177,156,217,0.32)] ${
+                        liveReady ? 'bg-[#87CEEB] text-[#24332C] glow-sky' : 'bg-white text-[#24332C]'
+                      }"
+                    >
+                      <span class="w-2.5 h-2.5 rounded-full ${liveReady ? 'bg-[#25AD81]' : 'bg-[#FF69B4]'}"></span>
+                      <span>${liveReady ? `Gemini: ${getActiveGeminiModel()}` : 'Offline Mode • Set Gemini API'}</span>
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <button
+                      onclick="setTab('settings')"
+                      title="Gemini API & Model Settings"
+                      class="candy-pill px-2.5 py-1 text-[11px] font-bold inline-flex items-center gap-1 ${
+                        liveReady ? 'bg-[#FFD700] text-[#24332C] glow-gold' : 'bg-[#B19CD9] text-[#24332C] glow-lavender'
+                      }"
+                    >
+                      ${SVG.icon('key', 'w-3.5 h-3.5')}
+                      <span>API</span>
+                    </button>
+                    ${renderLanguageSwitcher(true)}
+                  </div>
+                </div>
+              </header>
+
+              <main class="flex-1 px-3 sm:px-6 lg:px-8 py-4 sm:py-8 min-w-0 max-w-full">
+                <div class="max-w-5xl mx-auto min-w-0">
+                  ${mainContent}
+                  ${renderFooter()}
+                </div>
+              </main>
+            </div>
+
+            ${renderRightContextualToolbar()}
+          </div>
+
+          ${renderFloatingBottomBar()}
+        `;
+      } catch (err) {
+        console.error('Render error:', err);
+        app.innerHTML = `
+          <div class="p-6 max-w-md mx-auto my-12 candy-card bg-white text-[#24332C] space-y-3">
+            <h2 class="font-bold text-lg">Perspective Studio</h2>
+            <p class="text-sm">Reloading workspace state...</p>
+            <button onclick="location.reload()" class="candy-btn px-4 py-2 bg-[#ED74A7] text-white font-bold text-xs">Reload Studio</button>
+          </div>
+        `;
+      }
+    }
+
+    function bootPerspectiveStudio() {
+      try {
+        seedInitialWorkspaceIfEmpty();
+        renderApp();
+      } catch (e) {
+        console.error('Boot error:', e);
+        renderApp();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootPerspectiveStudio);
+    } else {
+      bootPerspectiveStudio();
+    }
+  </script>
+</body>
+</html>
